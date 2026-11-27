@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>BEWORK Withdraw — Owner Only</title>
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+    <style>
+      :root{
+        color-scheme: dark;
+        --bg:#12100c;
+        --bg2:#171410;
+        --panel:#1c1913;
+        --panel2:#221e16;
+        --line:#35301f;
+        --line-soft:#2a2618;
+        --bone:#ece3cf;
+        --bone-dim:#b8ad94;
+        --bone-faint:#8a8069;
+        --gold:#c9a24b;
+        --gold-bright:#e6c56e;
+        --gold-dim:#8a6f2e;
+        --ok:#7fb069;
+        --bad:#d97a5a;
+        --radius:14px;
+      }
+      *{box-sizing:border-box}
+      html,body{margin:0;padding:0}
+      body{
+        background:
+          radial-gradient(900px 480px at 85% -10%, rgba(201,162,75,.10), transparent 60%),
+          radial-gradient(700px 400px at -10% 110%, rgba(201,162,75,.06), transparent 60%),
+          var(--bg);
+        color:var(--bone);
+        font-family: Georgia, "Times New Roman", serif;
+        -webkit-font-smoothing:antialiased;
+        min-height:100vh;
+      }
+      .sans{font-family: ui-sans-system, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif}
+      .mono{font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace}
+      .wrap{max-width:880px;margin:0 auto;padding:28px 18px 56px}
+
+      /* Header */
+      .eyebrow{
+        font-family: ui-sans-system,-apple-system,"Segoe UI",Roboto,sans-serif;
+        font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
+        display:flex;align-items:center;gap:10px;margin:0 0 14px;
+      }
+      .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold);display:inline-block}
+      h1{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:0 0 12px;font-weight:600;letter-spacing:-.01em}
+      h1 em{font-style:italic;color:var(--gold-bright)}
+      .lede{color:var(--bone-dim);font-size:16.5px;line-height:1.6;margin:0 0 8px;max-width:62ch}
+      .lede strong{color:var(--bone);font-weight:600}
+
+      /* Owner strip */
+      .owner-strip{
+        margin-top:22px;border:1px solid var(--line);background:var(--panel);
+        border-radius:var(--radius);padding:16px 18px;
+        display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+      }
+      .owner-strip .label{
+        font-family: ui-sans-system,-apple-system,"Segoe UI",Roboto,sans-serif;
+        font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--bone-faint);margin-bottom:5px;
+      }
+      .owner-addr{font-size:13.5px;word-break:break-all;color:var(--bone)}
+      .owner-addr a{color:var(--gold);text-decoration:none}
+      .owner-addr a:hover{text-decoration:underline}
+
+      /* Connect / wallet state */
+      .wallet-box{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+      @media (max-width:560px){.wallet-box{align-items:flex-start;width:100%}}
+      .btn{
+        appearance:none;border:1px solid var(--gold-dim);background:linear-gradient(180deg,#2a2415,#211c10);
+        color:var(--gold-bright);font-family: ui-sans-system,-apple-system,"Segoe UI",Roboto,sans-serif;
+        font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+        padding:0 20px;min-height:44px;border-radius:999px;cursor:pointer;
+        display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;
+      }
+      .btn:hover:not(:disabled){border-color:var(--gold);color:#f3d98b}
+      .btn:disabled{opacity:.38;cursor:not-allowed}
+      .btn.solid{background:var(--gold);border-color:var(--gold);color:#1c1708}
+      .btn.solid:hover:not(:disabled){background:var(--gold-bright);color:#1c1708}
+      .btn.ghost{background:transparent;border-color:var(--line);color:var(--bone-dim);text-transform:none;letter-spacing:0;font-weight:600}
+      .btn.ghost:hover:not(:disabled){color:var(--bone);border-color:var(--bone-faint)}
+      .wallet-state{font-size:12.5px;color:var(--bone-faint);text-align:right;max-width:340px;line-height:1.45}
+      .wallet-state.ok{color:var(--ok)}
+      .wallet-state.warn{color:var(--bad)}
+      @media (max-width:560px){.wallet-state{text-align:left}}
+
+      /* Totals */
+      .totals{
+        display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;
+      }
+      @media (max-width:560px){.totals{grid-template-columns:1fr}}
+      .total-card{border:1px solid var(--line-soft);background:var(--bg2);border-radius:var(--radius);padding:16px 18px}
+      .total-card .label{font-family: ui-sans-system,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--bone-faint);margin-bottom:6px}
+      .total-card .value{font-size:28px;line-height:1;color:var(--bone)}
+      .total-card .value .unit{font-size:14px;color:var(--gold)}
+      .total-card .sub{font-size:12.5px;color:var(--bone-faint);margin-top:6px;line-height:1.45}
+
+      /* Contracts */
+      .section-head{
+        display:flex;align-items:center;justify-content:space-between;gap:12px;
+        margin:34px 0 12px;flex-wrap:wrap;
+      }
+      .section-head h2{font-size:20px;margin:0;font-weight:600}
+      .section-head .hint{font-size:12.5px;color:var(--bone-faint)}
+      .contracts{display:flex;flex-direction:column;gap:12px}
+      .contract{
+        border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);
+        padding:18px;display:grid;grid-template-columns:1fr auto;gap:14px 18px;align-items:start;
+      }
+      @media (max-width:640px){.contract{grid-template-columns:1fr}}
+      .contract .name{font-size:17px;font-weight:600;margin:0 0 4px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+      .tag{
+        font-family: ui-sans-system,-apple-system,"Segoe UI",Roboto,sans-serif;
+        font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+        padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--bone-faint);
+      }
+      .tag.fee{border-color:var(--gold-dim);color:var(--gold)}
+      .contract .role{font-size:13.5px;color:var(--bone-dim);line-height:1.5;margin:0 0 8px;max-width:52ch}
+      .contract .addr{font-size:12.5px;color:var(--bone-faint);word-break:break-all}
+      .contract .addr a{color:var(--bone-dim);text-decoration:none;border-bottom:1px dotted var(--bone-faint)}
+      .contract .addr a:hover{color:var(--gold-bright)}
+      .contract .side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;min-width:168px}
+      @media (max-width:640px){.contract .side{align-items:flex-start;min-width:0}}
+      .bal-label{font-family: ui-sans-system,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--bone-faint)}
+      .bal{font-size:24px;line-height:1.1}
+      .bal .unit{font-size:13px;color:var(--gold)}
+      .bal.zero{color:var(--bone-faint)}
+      .status{font-size:12px;line-height:1.45;text-align:right;max-width:230px}
+      @media (max-width:640px){.status{text-align:left}}
+      .status.idle{color:var(--bone-faint)}
+      .status.ready{color:var(--ok)}
+      .status.blocked{color:var(--bad)}
+      .txlink{font-size:12.5px}
+      .txlink a{color:var(--gold);text-decoration:none}
+      .txlink a:hover{text-decoration:underline}
+
+      /* Explainer */
+      .explainer{
+        margin-top:30px;border:1px solid var(--line-soft);border-radius:var(--radius);
+        background:var(--bg2);padding:20px 22px;
+      }
+      .explainer h3{margin:0 0 10px;font-size:16px;font-weight:600}
+      .explainer p{margin:0 0 10px;color:var(--bone-dim);font-size:14.5px;line-height:1.65}
+      .explainer p:last-child{margin-bottom:0}
+      .explainer strong{color:var(--bone)}
+      .explainer .gold{color:var(--gold-bright)}
+
+      .foot{
+        margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+      }
+      .foot .note{font-size:12.5px;color:var(--bone-faint);line-height:1.5}
+      .toast{
+        position:fixed;left:50%;transform:translateX(-50%);bottom:20px;z-index:50;
+        background:#241f12;border:1px solid var(--gold-dim);color:var(--bone);
+        padding:12px 18px;border-radius:999px;font-family: ui-sans-system,-apple-system,"Segoe UI",Roboto,sans-serif;
+        font-size:13.5px;box-shadow:0 10px 30px rgba(0,0,0,.5);display:none;max-width:92vw;text-align:center;
+      }
+      .toast.show{display:block}
+      .toast a{color:var(--gold-bright)}
+      .spin{display:inline-block;width:13px;height:13px;border:2px solid rgba(230,197,110,.35);border-top-color:var(--gold-bright);border-radius:50%;animation:sp 0.8s linear infinite;vertical-align:-2px}
+      @keyframes sp{to{transform:rotate(360deg)}}
+      @media (prefers-reduced-motion: reduce){.spin{animation:none}}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <p class="eyebrow">BEWORK · Owner tools · BNB Chain</p>
+      <h1>Withdraw the <em>BNB fees.</em></h1>
+      <p class="lede">
+        The BEWORK Pass and Forge contracts expose an owner-only <span class="mono">withdraw()</span>.
+        This page reads each contract's live BNB balance and lets the owner pull it —
+        <strong>one contract at a time, straight to the owner wallet.</strong>
+      </p>
+
+      <div class="owner-strip">
+        <div>
+          <div class="label">Contract owner — the only wallet that can withdraw</div>
+          <div class="owner-addr mono">
+            0x6aa5e68ea78af2a38ec578109d345da555345540
+            · <a href="https://bscscan.com/address/0x6aa5e68ea78af2a38ec578109d345da555345540" target="_blank" rel="noopener">BscScan ↗</a>
+          </div>
+        </div>
+        <div class="wallet-box">
+          <button class="btn solid" id="connectBtn" type="button">Connect wallet</button>
+          <div class="wallet-state" id="walletState">Not connected. Balances below are read live from BSC — no wallet needed to view them.</div>
+        </div>
+      </div>
+
+      <div class="totals">
+        <div class="total-card">
+          <div class="label">Total BNB sitting in contracts</div>
+          <div class="value"><span id="totalBnb">—</span> <span class="unit">BNB</span></div>
+          <div class="sub" id="totalSub">Reading balances from a public BSC RPC…</div>
+        </div>
+        <div class="total-card">
+          <div class="label">Where the BNB actually collects</div>
+          <div class="value" style="font-size:19px;line-height:1.35">Mainly the Pass contract</div>
+          <div class="sub">Paid mints (0.002 BNB) and claim fees (0.0002 BNB per Pass) collect in the Pass contract. Forge upgrade payments collect in Forge — currently 0 BNB there.</div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>Contracts</h2>
+        <span class="hint sans" id="refreshHint">Balances refresh automatically every 30 seconds.</span>
+      </div>
+      <div class="contracts" id="contracts"></div>
+
+      <div class="explainer">
+        <h3>What withdraw() does — and doesn't do</h3>
+        <p>
+          <strong>It moves BNB only.</strong> Calling <span class="mono">withdraw()</span> on a contract sends that
+          contract's entire BNB balance to the owner wallet
+          (<span class="mono">0x6aa5…5540</span>). The call reverts from any other wallet — a contract's
+          WITHDRAW button only unlocks when the connected wallet <em>is</em> the owner and that contract holds more than 0 BNB.
+        </p>
+        <p>
+          <strong>The $BGEM claim pool is not touched.</strong> The pool that pays out claims is a
+          <span class="gold">$BGEM token balance</span> (500,000,000 $BGEM) held inside the Pass contract — a completely separate
+          balance from the BNB fees. Withdrawing BNB cannot drain, move, or affect anyone's claimable $BGEM.
+        </p>
+        <p>
+          <strong>Checked and excluded:</strong> Staking <span class="mono">0x6106…c339</span> (different owner, no <span class="mono">withdraw()</span> found, 0 BNB),
+          Work <span class="mono">0x87f1…629c</span> (no owner / no <span class="mono">withdraw()</span>, 0 BNB) and the $BGEM token itself were verified on-chain on 27 Nov 2026 and are not on this page.
+        </p>
+      </div>
+
+      <div class="foot">
+        <span class="note sans">Network: BNB Chain (chainId 56). The page will ask your wallet to switch if it's on another chain.</span>
+        <button class="btn ghost" id="refreshBtn" type="button">↻ Refresh balances</button>
+      </div>
+    </div>
+
+    <div class="toast sans" id="toast" role="status"></div>
+
+    <script>
+      (function(){
+        "use strict";
+
+        var OWNER = "0x6aa5e68ea78af2a38ec578109d345da555345540";
+        var CHAIN_ID_HEX = "0x38"; // 56
+        var RPC_URLS = [
+          "https://bsc-dataseed.binance.org/",
+          "https://bsc-dataseed1.defibit.io/",
+          "https://bsc.publicnode.com"
+        ];
+
+        var CONTRACTS = [
+          {
+            name: "BEWORK Pass NFT",
+            tag: "Mint + claim fees",
+            fee: true,
+            role: "The main Pass contract (3,333 supply). Paid mints at 0.002 BNB and $BGEM claim fees at 0.0002 BNB per Pass accumulate here in BNB.",
+            address: "0xafbdd45e7a6719775a7909ba15eddf0f68f7df70"
+          },
+          {
+            name: "BEWORK Forge",
+            tag: "Upgrades",
+            fee: true,
+            role: "The upgrade contract. Pass upgrade payments (Bronze \u2192 Shadow, 0.001\u20130.012 BNB per step) collect here; $BGEM rewards are paid from a separate token balance.",
+            address: "0xb1ac49ae9c52e2ab4e346b11ce061d39aeb1178a"
+          }
+        ];
+
+        var WITHDRAW_ABI = ["function withdraw()"];
+        var hasEthers = (typeof ethers !== "undefined");
+
+        var state = {
+          account: null,
+          balances: {},   // address -> BigInt wei
+          pending: {},    // address -> bool (tx in flight)
+          lastTx: {}      // address -> tx hash
+        };
+
+        var els = {
+          connectBtn: document.getElementById("connectBtn"),
+          walletState: document.getElementById("walletState"),
+          totalBnb: document.getElementById("totalBnb"),
+          totalSub: document.getElementById("totalSub"),
+          contracts: document.getElementById("contracts"),
+          refreshBtn: document.getElementById("refreshBtn"),
+          toast: document.getElementById("toast")
+        };
+
+        function shortAddr(a){ return a.slice(0,6) + "…" + a.slice(-4); }
+        function isOwner(){ return state.account && state.account.toLowerCase() === OWNER.toLowerCase(); }
+        function fmtBnb(wei){
+          if (wei === undefined || wei === null) return "—";
+          var s = ethers.formatEther(wei);
+          // Trim to at most 6 decimal places for readability, keep full precision in title.
+          if (s.indexOf(".") >= 0){
+            var parts = s.split(".");
+            var frac = parts[1].replace(/0+$/,"");
+            if (frac.length > 6) frac = frac.slice(0,6);
+            s = frac ? parts[0] + "." + frac : parts[0];
+          }
+          return s;
+        }
+
+        var toastTimer = null;
+        function toast(html, sticky){
+          els.toast.innerHTML = html;
+          els.toast.classList.add("show");
+          if (toastTimer) clearTimeout(toastTimer);
+          if (!sticky){
+            toastTimer = setTimeout(function(){ els.toast.classList.remove("show"); }, 6000);
+          }
+        }
+        function hideToast(){ els.toast.classList.remove("show"); }
+
+        /* ---------- render contract cards ---------- */
+        function render(){
+          els.contracts.innerHTML = "";
+          CONTRACTS.forEach(function(c){
+            var wei = state.balances[c.address];
+            var hasBal = wei !== undefined && wei > 0n;
+            var card = document.createElement("div");
+            card.className = "contract";
+
+            var statusHtml, statusCls;
+            if (state.pending[c.address]){
+              statusHtml = '<span class="spin"></span> Withdrawal in progress — confirm in your wallet, then wait for the block…';
+              statusCls = "idle";
+            } else if (state.lastTx[c.address]){
+              statusHtml = 'Last withdrawal: <span class="txlink"><a href="https://bscscan.com/tx/' + state.lastTx[c.address] + '" target="_blank" rel="noopener">view tx on BscScan ↗</a></span>';
+              statusCls = "ready";
+            } else if (!hasBal && wei !== undefined){
+              statusHtml = "Nothing to withdraw — balance is 0 BNB.";
+              statusCls = "idle";
+            } else if (!state.account){
+              statusHtml = "Connect the owner wallet to withdraw.";
+              statusCls = "idle";
+            } else if (!isOwner()){
+              statusHtml = "Connected wallet is not the owner — withdraw stays locked.";
+              statusCls = "blocked";
+            } else if (hasBal){
+              statusHtml = "Ready — you are the owner and this contract holds BNB.";
+              statusCls = "ready";
+            } else {
+              statusHtml = "Reading balance…";
+              statusCls = "idle";
+            }
+
+            var canWithdraw = isOwner() && hasBal && !state.pending[c.address];
+
+            card.innerHTML =
+              '<div>' +
+                '<p class="name">' + c.name + ' <span class="tag' + (c.fee ? ' fee' : '') + '">' + c.tag + '</span></p>' +
+                '<p class="role">' + c.role + '</p>' +
+                '<div class="addr mono"><a href="https://bscscan.com/address/' + c.address + '" target="_blank" rel="noopener">' + c.address + '</a></div>' +
+              '</div>' +
+              '<div class="side">' +
+                '<div><div class="bal-label">BNB balance</div>' +
+                '<div class="bal' + (hasBal ? '' : ' zero') + '" title="' + (wei !== undefined ? ethers.formatEther(wei) + ' BNB' : '') + '">' + fmtBnb(wei) + ' <span class="unit">BNB</span></div></div>' +
+                '<button class="btn solid" type="button" data-withdraw="' + c.address + '"' + (canWithdraw ? '' : ' disabled') + '>Withdraw</button>' +
+                '<div class="status sans ' + statusCls + '">' + statusHtml + '</div>' +
+              '</div>';
+            els.contracts.appendChild(card);
+          });
+
+          var btns = els.contracts.querySelectorAll("[data-withdraw]");
+          btns.forEach(function(b){
+            b.addEventListener("click", function(){ doWithdraw(b.getAttribute("data-withdraw")); });
+          });
+
+          updateTotals();
+          updateWalletUi();
+        }
+
+        function updateTotals(){
+          var all = CONTRACTS.every(function(c){ return state.balances[c.address] !== undefined; });
+          if (!all){
+            els.totalBnb.textContent = "—";
+            els.totalSub.textContent = "Reading balances from a public BSC RPC…";
+            return;
+          }
+          var total = CONTRACTS.reduce(function(acc,c){ return acc + state.balances[c.address]; }, 0n);
+          els.totalBnb.textContent = fmtBnb(total);
+          var funded = CONTRACTS.filter(function(c){ return state.balances[c.address] > 0n; });
+          els.totalSub.textContent = funded.length
+            ? "Across " + funded.length + " of " + CONTRACTS.length + " contracts. Snapshot verified 27 Nov 2026: Pass held 0.006 BNB; Forge held 0."
+            : "Both contracts currently hold 0 BNB. Snapshot verified 27 Nov 2026: Pass held 0.006 BNB; Forge held 0.";
+        }
+
+        function updateWalletUi(){
+          if (!state.account){
+            els.connectBtn.textContent = "Connect wallet";
+            els.walletState.className = "wallet-state";
+            els.walletState.textContent = "Not connected. Balances are read live from BSC — no wallet needed to view them.";
+            return;
+          }
+          els.connectBtn.textContent = shortAddr(state.account);
+          if (isOwner()){
+            els.walletState.className = "wallet-state ok";
+            els.walletState.textContent = "Owner wallet connected ✓ — withdraw buttons unlock on contracts holding BNB.";
+          } else {
+            els.walletState.className = "wallet-state warn";
+            els.walletState.textContent = "Connected " + shortAddr(state.account) + " — this is not the owner (" + shortAddr(OWNER) + "). You can view balances, but withdraw() would revert from this wallet.";
+          }
+        }
+
+        /* ---------- balance reads (no wallet) ---------- */
+        function readProvider(){
+          return new ethers.JsonRpcProvider(RPC_URLS[0], 56, { staticNetwork: true });
+        }
+        function loadBalances(){
+          if (!hasEthers){
+            els.totalSub.textContent = "The ethers library failed to load — check your connection and refresh the page to read live balances.";
+            return Promise.resolve();
+          }
+          var provider = readProvider();
+          var jobs = CONTRACTS.map(function(c){
+            return provider.getBalance(c.address).then(function(wei){
+              state.balances[c.address] = wei;
+            }).catch(function(){
+              // try fallback RPC once
+              var p2 = new ethers.JsonRpcProvider(RPC_URLS[1], 56, { staticNetwork: true });
+              return p2.getBalance(c.address).then(function(wei){ state.balances[c.address] = wei; }).catch(function(){});
+            });
+          });
+          return Promise.all(jobs).then(render);
+        }
+
+        /* ---------- wallet ---------- */
+        function connect(){
+          if (!hasEthers){
+            toast("The ethers library failed to load — check your connection and refresh the page.");
+            return;
+          }
+          if (!window.ethereum){
+            toast("No wallet found in this browser. Open this page inside your wallet's browser (MetaMask, Trust Wallet, Binance Wallet…) to connect.");
+            return;
+          }
+          var provider = new ethers.BrowserProvider(window.ethereum);
+          provider.send("eth_requestAccounts", []).then(function(){
+            return ensureChain(provider);
+          }).then(function(){
+            return provider.getSigner();
+          }).then(function(signer){
+            return signer.getAddress();
+          }).then(function(addr){
+            state.account = addr;
+            render();
+            if (isOwner()){
+              toast("Owner wallet connected. Withdraw is unlocked wherever a contract holds BNB.");
+            } else {
+              toast("Connected " + shortAddr(addr) + " — not the owner wallet, so withdraw stays locked.");
+            }
+          }).catch(function(err){
+            toast("Connection failed: " + (err && err.shortMessage ? err.shortMessage : (err && err.message ? err.message : "request rejected.")));
+          });
+        }
+
+        function ensureChain(provider){
+          return provider.send("eth_chainId", []).then(function(cid){
+            if (cid === CHAIN_ID_HEX || Number(cid) === 56) return null;
+            return provider.send("wallet_switchEthereumChain", [{ chainId: CHAIN_ID_HEX }]).catch(function(err){
+              if (err && (err.code === 4902)){
+                return provider.send("wallet_addEthereumChain", [{
+                  chainId: CHAIN_ID_HEX,
+                  chainName: "BNB Smart Chain",
+                  nativeCurrency: { name: "BNB", symbol: "BNB", decimals: 18 },
+                  rpcUrls: ["https://bsc-dataseed.binance.org/"],
+                  blockExplorerUrls: ["https://bscscan.com"]
+                }]);
+              }
+              throw err;
+            });
+          });
+        }
+
+        /* ---------- withdraw ---------- */
+        function doWithdraw(address){
+          if (!window.ethereum || !isOwner()) return;
+          var c = CONTRACTS.filter(function(x){ return x.address === address; })[0];
+          state.pending[address] = true;
+          render();
+          toast('<span class="spin"></span> Sending withdraw() on ' + c.name + ' — confirm it in your wallet…', true);
+
+          var provider = new ethers.BrowserProvider(window.ethereum);
+          ensureChain(provider).then(function(){
+            return provider.getSigner();
+          }).then(function(signer){
+            var contract = new ethers.Contract(address, WITHDRAW_ABI, signer);
+            return contract.withdraw();
+          }).then(function(tx){
+            state.lastTx[address] = tx.hash;
+            toast('Transaction sent — <a href="https://bscscan.com/tx/' + tx.hash + '" target="_blank" rel="noopener">track it on BscScan ↗</a>', true);
+            render();
+            return tx.wait();
+          }).then(function(){
+            delete state.pending[address];
+            toast('Done — ' + c.name + ' BNB withdrawn to the owner wallet. <a href="https://bscscan.com/tx/' + state.lastTx[address] + '" target="_blank" rel="noopener">View tx ↗</a>');
+            return loadBalances();
+          }).catch(function(err){
+            delete state.pending[address];
+            var msg = err && err.shortMessage ? err.shortMessage : (err && err.message ? err.message : "transaction failed.");
+            if (err && (err.code === "ACTION_REJECTED" || err.code === 4001)) msg = "You rejected the transaction in your wallet.";
+            toast("Withdraw failed on " + c.name + ": " + msg);
+            render();
+          });
+        }
+
+        /* ---------- wire up ---------- */
+        els.connectBtn.addEventListener("click", function(){
+          if (state.account){
+            toast("Already connected as " + state.account + (isOwner() ? " (owner)." : " — not the owner wallet."));
+          } else {
+            connect();
+          }
+        });
+        els.refreshBtn.addEventListener("click", function(){
+          toast("Refreshing balances…");
+          loadBalances().then(function(){ hideToast(); });
+        });
+
+        if (hasEthers && window.ethereum && window.ethereum.on){
+          window.ethereum.on("accountsChanged", function(accs){
+            state.account = accs && accs.length ? accs[0] : null;
+            render();
+          });
+          window.ethereum.on("chainChanged", function(){ loadBalances(); });
+          // Silent reconnect if the wallet already authorised this page.
+          new ethers.BrowserProvider(window.ethereum).listAccounts().then(function(accs){
+            if (accs && accs.length){
+              state.account = accs[0].address;
+              render();
+            }
+          }).catch(function(){});
+        }
+
+        render();
+        loadBalances();
+        setInterval(loadBalances, 30000);
+      })();
+    </script>
+  </body>
+</html>

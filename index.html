@@ -112,7 +112,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 <body>
 <nav><div class="wrap">
 <a class="brand" href="#"><canvas id="logo" width="32" height="32"></canvas>BEWORK<b>PIXEL</b></a>
-<div class="links"><a href="#mint">Mint</a><a href="#traits">Traits</a><a href="#gallery">Gallery</a><a href="#faq">FAQ</a></div>
+<div class="links"><a href="#mint">Mint</a><a href="#traits">Traits</a><a href="#rarity">Rarity</a><a href="#faq">FAQ</a></div>
 <a class="btn lime" style="margin-left:auto;padding:10px 18px" href="https://opensea.io/" target="_blank" rel="noopener">MINT ON OPENSEA</a>
 </div></nav>
 
@@ -121,7 +121,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 <span class="badge">ROBINHOOD CHAIN · OPENSEA MINT</span>
 <h1>5,000<br><span class="outline">Pixel</span> NPCs</h1>
 <p class="lead">One-of-a-kind pixel NPCs from 8 trait layers. Every rank computed, every NPC different. Mint only on OpenSea.</p>
-<div class="cta"><a class="btn" href="https://opensea.io/" target="_blank" rel="noopener">MINT ON OPENSEA</a><a class="btn alt" href="#gallery">CHECK RARITY</a></div>
+<div class="cta"><a class="btn" href="https://opensea.io/" target="_blank" rel="noopener">MINT ON OPENSEA</a><a class="btn alt" href="#traits">SEE TRAITS</a></div>
 <div class="stats">
 <div class="stat"><b>5,000</b><span>Total supply</span></div>
 <div class="stat"><b>8</b><span>Trait layers</span></div>
@@ -129,14 +129,13 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 </div>
 </div>
 <div class="heroes">
-<span class="sticker s1">RANK #1</span><span class="sticker s2">NO TWO ALIKE</span>
-<figure class="frame a" id="heroA"><canvas width="32" height="32"></canvas><figcaption><span id="heroAName"></span><span>LEGENDARY</span></figcaption></figure>
-<figure class="frame b" id="heroB"><canvas width="32" height="32"></canvas><figcaption><span id="heroBName"></span><span>SHUFFLE ME</span></figcaption></figure>
+<span class="sticker s1">STILL HIDDEN</span><span class="sticker s2">NO TWO ALIKE</span>
+<figure class="frame a" id="heroA"><canvas width="32" height="32"></canvas><figcaption><span id="heroAName"></span><span>TEASER</span></figcaption></figure>
+<figure class="frame b" id="heroB"><canvas width="32" height="32"></canvas><figcaption><span id="heroBName">BEWORK #???</span><span>UNREVEALED</span></figcaption></figure>
 </div>
 </div></header>
 
 <div class="ticker"><div id="tick"></div></div>
-<div class="strip" id="strip"></div>
 
 <section class="mint" id="mint"><div class="wrap">
 <h2>Mint on OpenSea</h2>
@@ -151,13 +150,13 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 
 <section class="traits" id="traits"><div class="wrap">
 <h2>8 Trait Layers</h2>
-<p class="sub">Background, chassis, outfit, headgear, eyes, mouth, tool and status. Rare traits push your NPC up the ranking — the gallery sorts rarest first.</p>
+<p class="sub">Background, chassis, outfit, headgear, eyes, mouth, tool and status. Rare traits push your NPC up the ranking. The full collection stays hidden until mint.</p>
 <div class="tgrid" id="tgrid"></div>
 </div></section>
 
-<section class="rarity"><div class="wrap">
+<section class="rarity" id="rarity"><div class="wrap">
 <h2>Rarity Ranks</h2>
-<p class="sub">All 5,000 NPCs are ranked by trait rarity. Top 50 are Legendary — rank #1 is BEWORK #505.</p>
+<p class="sub">All 5,000 NPCs are ranked by trait rarity. Top 50 are Legendary. Who holds rank #1? Mint and find out.</p>
 <div class="tiers">
 <div class="tier" style="background:#ffd23f"><b>Legendary</b>Rank 1–50</div>
 <div class="tier" style="background:#e3b3ff"><b>Epic</b>Rank 51–500</div>
@@ -167,25 +166,13 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 </div>
 </div></section>
 
-<section class="gallery" id="gallery"><div class="wrap">
-<h2>The Gallery</h2>
-<p class="sub">Search any NPC number, filter by rarity, tap a card for full traits.</p>
-<div class="filters">
-<input id="q" type="number" min="1" max="5000" placeholder="NPC #">
-<select id="rf"><option value="">All rarities</option><option>Legendary</option><option>Epic</option><option>Rare</option><option>Uncommon</option><option>Common</option></select>
-<select id="sf"><option value="rank">Rarest first</option><option value="id">Number</option></select>
-<span class="count" id="cnt"></span>
-</div>
-<div class="grid" id="grid"></div>
-<button class="btn lime more" id="more">SHOW MORE</button>
-</div></section>
 
 <section class="faq" id="faq"><div class="wrap">
 <h2>FAQ</h2>
 <details><summary>Where do I mint?</summary><p>Only on OpenSea, on Robinhood Chain. This site never mints and never asks for your seed phrase. Anyone sending you a different mint link is not us.</p></details>
 <details><summary>How many are there?</summary><p>5,000 pixel NPCs, each generated from 8 trait layers and ranked by rarity. The top 50 are Legendary.</p></details>
 <details><summary>What is the price and date?</summary><p>Price, stages and mint date are announced on the OpenSea drop page. Until then they are TBA — do not trust a price from anywhere else.</p></details>
-<details><summary>Can I check an NPC before minting?</summary><p>Yes. Use the gallery above to search any number and see its traits and rarity rank.</p></details>
+<details><summary>Can I see the full collection before minting?</summary><p>No. Only a teaser is public. The full 5,000 stay hidden until mint on OpenSea — that is the fun part.</p></details>
 </div></section>
 
 <footer><div class="wrap">
@@ -193,9 +180,6 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 <a class="btn lime" href="https://opensea.io/" target="_blank" rel="noopener">MINT ON OPENSEA</a>
 </div></footer>
 
-<dialog id="dlg"><div class="mwrap"><canvas id="mc" width="32" height="32"></canvas><div class="mbody">
-<h3 id="mt"></h3><p><span class="tag" id="mr"></span> <b id="mk"></b></p><dl id="md"></dl>
-<button class="btn" id="close">CLOSE</button></div></div></dialog>
 
 <script>
 
@@ -252,28 +236,15 @@ function draw(c,a){
 }
 
 const $=id=>document.getElementById(id);
-const dlg=$("dlg");
-function openM(a){const rn=tier(a.rank);draw($("mc"),a);$("mt").textContent="BEWORK #"+a.id;const m=$("mr");m.textContent=rn[0].toUpperCase();m.style.background=rn[1];$("mk").textContent="Rank "+a.rank.toLocaleString("en-US")+" / 5,000";$("md").innerHTML=K.map(k=>"<dt>"+LBL[k]+"</dt><dd>"+nm(a,k)+"</dd>").join("");dlg.showModal()}
-$("close").onclick=()=>dlg.close();
-dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 draw($("logo"),all[20]);
-const heroA=all[504],heroB=all[20];
-draw(document.querySelector("#heroA canvas"),heroA);$("heroAName").textContent="BEWORK #505";
-draw(document.querySelector("#heroB canvas"),heroB);$("heroBName").textContent="BEWORK #21";
-$("heroA").onclick=()=>openM(heroA);
-$("heroB").onclick=()=>{const a=all[Math.floor(Math.random()*N)];draw(document.querySelector("#heroB canvas"),a);$("heroBName").textContent="BEWORK #"+a.id;$("heroB").onclick=()=>openM(a)};
-const tick="BEWORK PIXEL ✦ ROBINHOOD CHAIN ✦ MINT ON OPENSEA ✦ 5,000 PIXEL NPCs ✦ 8 TRAITS ✦ RARITY RANKED ✦ ";
+draw(document.querySelector("#heroA canvas"),all[20]);$("heroAName").textContent="BEWORK #21";
+const mc=document.querySelector("#heroB canvas"),x=mc.getContext("2d");
+x.fillStyle="#0a0f05";x.fillRect(0,0,32,32);
+x.fillStyle="#13240a";for(let i=0;i<32;i+=4){x.fillRect(i,0,1,32);x.fillRect(0,i,32,1)}
+x.fillStyle="#adff2f";x.font="bold 18px monospace";x.textAlign="center";x.fillText("?",16,23);
+const tick="BEWORK PIXEL ✦ ROBINHOOD CHAIN ✦ MINT ON OPENSEA ✦ 5,000 PIXEL NPCs ✦ 8 TRAITS ✦ STILL HIDDEN ✦ ";
 $("tick").innerHTML="<span>"+tick.repeat(3)+"</span><span>"+tick.repeat(3)+"</span>";
-[505,569,3200,21,3834,2329,4749,1312].forEach(id=>{const c=document.createElement("canvas");c.width=c.height=32;draw(c,all[id-1]);c.title="BEWORK #"+id;c.onclick=()=>openM(all[id-1]);$("strip").appendChild(c)});
 $("tgrid").innerHTML=K.map(k=>'<div class="tcard"><h3>'+LBL[k]+'</h3><ul>'+T[k].map(o=>"<li><span>"+o[0]+"</span><b>"+o[1]+"%</b></li>").join("")+"</ul></div>").join("");
-let list=[],shown=0;const PAGE=60;
-function more(){const g=$("grid");list.slice(shown,shown+PAGE).forEach(a=>{const rn=tier(a.rank),b=document.createElement("button"),c=document.createElement("canvas"),m=document.createElement("div");b.className="card";c.width=c.height=32;draw(c,a);m.className="meta";m.innerHTML="<span>#"+a.id+'</span><span class="tag" style="background:'+rn[1]+'">'+rn[0]+"</span>";b.append(c,m);b.onclick=()=>openM(a);g.appendChild(b)});shown+=PAGE;$("more").style.display=shown<list.length?"block":"none"}
-function build(){const q=+$("q").value,rf=$("rf").value,sf=$("sf").value;
-list=all.filter(a=>(!q||a.id===q)&&(!rf||tier(a.rank)[0]===rf));
-if(sf==="rank")list.sort((a,b)=>a.rank-b.rank);else list.sort((a,b)=>a.id-b.id);
-$("grid").innerHTML="";shown=0;$("cnt").textContent=list.length.toLocaleString("en-US")+" of 5,000 NPCs";more()}
-$("more").onclick=more;["q","rf","sf"].forEach(i=>$(i).addEventListener("input",build));
-build();
 </script>
 </body>
 </html>

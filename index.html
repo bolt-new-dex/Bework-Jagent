@@ -3,615 +3,188 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BEWORK Mint Pass — BNB Chain</title>
-<meta name="description" content="The BEWORK Mint Pass: a graded collector card for Binance Agent ID holders. Mint pixel Passes — 333 free every 3 hours in free rounds, otherwise 0.002 BNB — climb seven borders from Bronze to Shadow, and show your card.">
-<meta name="theme-color" content="#0d0a05">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/manifest.json">
-<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://bework.pro/">
-<meta property="og:title" content="BEWORK Mint Pass">
-<meta property="og:description" content="A graded collector card + $BGEM allocation for every Binance Agent ID.">
-<meta property="og:image" content="https://bework.pro/cards/card-gold-front.webp">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://bework.pro/cards/card-gold-front.webp">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<title>BEWORK PIXEL — Mint on OpenSea · Robinhood Chain</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-:root{--bg:#0d0a05;--panel:#14100a;--panel2:#1a1409;--line:#2b2113;--tx:#f5f3ec;--mu:#a79c86;--gold:#f0b90b;--gold2:#ffd84d;--gn:#3ddc84;--pk:#ff5d7a;color-scheme:dark}
-*,*::before,*::after{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--tx);font-family:"Inter",system-ui,sans-serif;font-size:15px}
-body{background-image:repeating-linear-gradient(45deg,rgba(240,185,11,.025) 0 2px,transparent 2px 26px),repeating-linear-gradient(-45deg,rgba(240,185,11,.025) 0 2px,transparent 2px 26px)}
-h1,h2{font-family:"Space Grotesk",sans-serif;margin:0}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
-.sidetext{position:fixed;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:"Space Grotesk",sans-serif;letter-spacing:.5em;font-size:11px;color:rgba(240,185,11,.20);z-index:0;white-space:nowrap}
-.sidetext.l{left:14px}.sidetext.r{right:14px}
-@media(max-width:1240px){.sidetext{display:none}}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.logo{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:20px;letter-spacing:.02em;color:var(--tx);text-decoration:none}
-.logo em{font-style:normal;color:var(--gold)}
-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-nav a{color:var(--mu);text-decoration:none;margin-right:10px;font-size:14px}
-nav a:hover{color:var(--tx)}
-.btn{font:inherit;font-weight:600;font-size:14px;color:#14100a;background:var(--gold);border:0;border-radius:10px;padding:11px 20px;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .12s,background .12s}
-.btn:hover{background:var(--gold2);transform:translateY(-1px)}
-.btn.black{background:#14100a;color:var(--gold2)}
-.btn.black:hover{background:#000;color:var(--gold)}
-.btn.dark{background:#241b0d;color:var(--tx);border:1px solid var(--line)}
-.btn.dark:hover{border-color:var(--gold);color:var(--gold)}
-.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.layout{display:grid;grid-template-columns:392px 1fr;gap:22px;align-items:start;margin:26px 0 8px}
-@media(max-width:920px){.layout{grid-template-columns:1fr}}
-.mintpanel{background:linear-gradient(165deg,#ffd84d,#f0b90b 55%,#d9a106);color:#171106;border-radius:20px;padding:24px;box-shadow:0 24px 50px rgba(0,0,0,.5)}
-.mintpanel .ttl{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:21px;letter-spacing:.01em;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.chip{font-size:11px;font-weight:700;letter-spacing:.14em;background:#171106;color:var(--gold2);border-radius:999px;padding:5px 11px}
-.mintpanel .wstat{margin-top:8px;font-size:13px;font-weight:600;opacity:.75}
-.mintpanel .big{font-family:"Space Grotesk",sans-serif;font-size:34px;font-weight:700;margin-top:16px}
-.mintpanel .bar{height:10px;background:rgba(23,17,6,.22);border-radius:99px;overflow:hidden;margin:10px 0 6px}
-.mintpanel .bar i{display:block;height:100%;background:#171106;width:0;border-radius:99px}
-.mrow{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(23,17,6,.18);font-size:14px}
-.mrow:last-child{border-bottom:0}
-.mrow span{opacity:.72}
-.mrow a{color:#171106;font-weight:700;text-decoration:none}
-.mintpanel .btn{width:100%;text-align:center;margin-top:14px;padding:14px 20px;font-size:15px}
-.yours{margin-top:16px;background:rgba(23,17,6,.10);border:1px solid rgba(23,17,6,.20);border-radius:14px;padding:6px 14px}
-.cardzone{background:radial-gradient(120% 130% at 50% 0%,#1d1508 0%,#100c06 60%);border:1px solid var(--line);border-radius:20px;padding:26px 22px;box-shadow:0 24px 50px rgba(0,0,0,.45)}
-.cardzone h2{font-size:19px;text-align:center}
-.cardzone .sub{text-align:center;color:var(--mu);font-size:13px;margin:6px 0 20px}
-.cardstage{perspective:1400px;max-width:400px;margin:0 auto;width:100%}
-.sway{animation:sway 7s ease-in-out infinite;transform-style:preserve-3d}
-.sway.paused{animation-play-state:paused}
-@keyframes sway{0%,100%{transform:rotateY(-13deg) rotateX(2deg)}50%{transform:rotateY(13deg) rotateX(-2deg)}}
-.flipinner{position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-.flipinner.flipped{transform:rotateY(180deg)}
-.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.6)}
-.face img{display:block;width:100%;height:auto}
-.face.back{position:absolute;inset:0;transform:rotateY(180deg)}
-.face.back img{height:100%;object-fit:cover}
-#qroverlay{position:absolute;left:50%;top:36.6%;width:29.8%;aspect-ratio:1;transform:translate(-50%,-50%);background:#fff;padding:2.2%;display:none}
-#qroverlay canvas{width:100%;height:100%;display:block}
-.cardctl{display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap}
-.borders{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:14px}
-.borders button{font:inherit;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--mu);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer}
-.borders button:hover{color:var(--tx);border-color:var(--gold)}
-.borders button.on{color:#14100a;background:var(--gold);border-color:var(--gold)}
-.borders button .lk{opacity:.65;font-weight:400}
-.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
-@media(max-width:560px){.statgrid{grid-template-columns:repeat(2,1fr)}}
-.statgrid b{display:block;font-family:"Space Grotesk",sans-serif;font-size:18px}
-.statgrid span{color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
-.rowbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
-.panel h3{font-family:"Space Grotesk",sans-serif;font-size:15px;margin:0 0 12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);font-weight:600}
-.panel table tr.cur td{color:var(--gold);font-weight:700}
-.chipid{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 12px;margin:0 6px 6px 0;font-size:13px}
-.chipid button{margin-left:6px;padding:3px 10px;font-size:12px}
-.panel input{background:#171106;border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:9px 12px;font-size:14px;width:150px}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:22px 0}
-@media(max-width:920px){.cols{grid-template-columns:1fr}}
-table{width:100%;border-collapse:collapse}
-th,td{padding:10px 8px;text-align:left;font-size:14px;border-bottom:1px solid var(--line)}
-th{color:var(--mu);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
-tr:last-child td{border-bottom:0}
-.mut{color:var(--mu)}
-section.blk{margin:6px 0 26px}
-pre.prompt{white-space:pre-wrap;background:#0a0805;border:1px solid var(--line);border-radius:14px;padding:16px;font-size:13px;line-height:1.65;margin:14px 0 0;max-height:260px;overflow:auto;font-family:ui-monospace,Menlo,monospace;color:#d8d5cc}
-.step{display:flex;align-items:center;gap:14px}
-.step .btn{padding:8px 16px;font-size:18px;width:auto;margin:0}
-footer{border-top:1px solid var(--line);color:var(--mu);padding:22px 0 34px;font-size:13px;margin-top:8px;line-height:1.7}
-footer a{color:var(--gold);text-decoration:none}
+:root{--bg:#070a1a;--panel:#0d1330;--cy:#22e6f2;--or:#ff8a1f;--pu:#b35cff;--tx:#e8ecff;--mu:#8a93b8;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:14px}
+canvas{image-rendering:pixelated;display:block;width:100%;height:auto;aspect-ratio:1}
+h1,h2,.px{font-family:"Pixelify Sans","Courier New",monospace;font-weight:700;letter-spacing:.04em;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #1b2350}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;color:#9aa6d8}
+.brand canvas{width:34px;border:2px solid #1d6f78;background:#0d1330}
+.btn{font:inherit;font-family:"Pixelify Sans",monospace;font-weight:700;font-size:16px;letter-spacing:.06em;color:var(--cy);background:var(--panel);border:3px solid var(--cy);padding:9px 16px;cursor:pointer;box-shadow:4px 4px 0 var(--or);transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--or)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.card:focus-visible{outline:3px solid var(--pu);outline-offset:2px}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;padding:34px 0 26px}
+.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.05}
+.hero p{color:var(--mu);line-height:1.6;max-width:44ch;margin:14px 0 20px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 22px;margin-bottom:20px}
+.stats b{display:block;font-family:"Pixelify Sans",monospace;font-size:24px;color:var(--cy)}
+.stats span{color:var(--mu);font-size:12px}
+.frame{border:3px solid var(--cy);box-shadow:8px 8px 0 var(--or);background:var(--panel);cursor:pointer;width:100%}
+.hero .frame{max-width:340px;justify-self:center}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 0;border-top:1px solid #1b2350}
+input,select{font:inherit;color:var(--tx);background:var(--panel);border:2px solid #2a3470;padding:9px 10px;min-width:0}
+input{width:130px}
+.count{margin-left:auto;color:var(--mu)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px;padding:10px 0 24px}
+.card{border:3px solid #1d6f78;background:var(--panel);box-shadow:4px 4px 0 #8a4a10;cursor:pointer;text-align:left;color:inherit;font:inherit;padding:0}
+.card:hover{border-color:var(--cy);box-shadow:4px 4px 0 var(--or)}
+.card .meta{padding:8px 10px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px}
+.card .nm{font-family:"Pixelify Sans",monospace;font-size:15px}
+.tag{display:inline-block;padding:2px 8px;color:#0b0820;font-size:12px;font-weight:500}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 18px}.tab{font-family:"Pixelify Sans",monospace;font-size:17px;color:var(--tx);background:#25225a;border:3px solid #0b0a22;padding:9px 16px;cursor:pointer}.tab[aria-selected=true]{background:#ffd23f;color:#17121f}.tab:focus-visible{outline:3px solid var(--pu);outline-offset:2px}.bar{height:28px;background:#000;border:3px solid #1d2350}.bar i{display:block;height:100%;background:#39ffb0;min-width:6px}.thumbs{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px}.thumbs canvas{width:64px;border:3px solid #000;box-shadow:3px 3px 0 #000}.chip{border:2px solid #2a3470;background:var(--panel);padding:8px 14px}.box{border:3px solid #2a3470;background:#14123a;padding:20px;box-shadow:6px 6px 0 #000;margin-bottom:26px}.box h2{color:#ffd23f;font-size:24px;letter-spacing:.12em;margin-bottom:10px}.box p{color:var(--mu);line-height:1.6;margin:0 0 14px}.step{display:flex;align-items:center;gap:14px;margin:6px 0 4px}.step .btn{padding:6px 14px;font-size:20px}pre.prompt{white-space:pre-wrap;background:#0a0920;border:2px solid #2a3470;padding:14px;font-size:13px;line-height:1.6;margin:14px 0 0;max-height:240px;overflow:auto;font-family:inherit}.tr{margin:0 0 14px}.tr b{color:var(--or);font-weight:500}.tr span{color:var(--mu)}.pays{display:grid;gap:10px;margin:14px 0 0}.pay{font-family:inherit;color:var(--tx);background:#0a0920;border:3px solid #2a3470;padding:12px;cursor:pointer;text-align:center}.pay b{display:block;font-weight:500;font-size:18px}.pay span{color:var(--mu);font-size:14px}.pay[aria-pressed=true]{border-color:#39ffb0}.pay:focus-visible{outline:3px solid var(--pu);outline-offset:2px}.more{display:block;margin:6px auto 40px}
+.empty{grid-column:1/-1;color:var(--mu);padding:30px 0}
+dialog{border:3px solid var(--cy);box-shadow:8px 8px 0 var(--or);background:var(--panel);color:var(--tx);padding:0;width:min(420px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto}
+dialog::backdrop{background:rgba(3,4,12,.82)}
+.mimg{background:#14103a}
+.mbody{padding:18px 20px 22px}
+.mbody h2{font-size:26px}
+.row{display:flex;justify-content:space-between;align-items:center;margin:12px 0 16px}
+.rank{color:var(--mu)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;margin:0 0 20px}
+dt{color:var(--or);text-transform:uppercase;letter-spacing:.05em}
+dd{margin:0}
+.mbody .btn{width:100%}
+footer{border-top:1px solid #1b2350;color:var(--mu);padding:20px 0 30px;font-size:12px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr);gap:14px}.count{margin-left:0;width:100%}}
 </style>
 </head>
 <body>
-<div class="sidetext l">BNB SMART CHAIN · AGENT ID ONLY</div>
-<div class="sidetext r">BUILD ON BINANCE · ONE AND ONLY</div>
 <div class="wrap">
 <header>
-  <a class="logo" href="/">BEWORK <em>PASS</em></a>
-  <nav>
-    <a href="#board">Leaderboard</a><a href="#pricing">Pricing</a><a href="#claim">Claim</a><a href="#borders-sec">Borders</a><a href="#agentmint">Agent mint</a>
-    <a class="btn dark" href="https://x.com/BeworkGem" target="_blank" rel="noopener">@BeworkGem</a>
-    <button class="btn" id="wallet">Connect Binance Wallet</button>
-  </nav>
+  <div class="brand px"><canvas id="logo" width="32" height="32" aria-hidden="true"></canvas>BEWORK PIXEL</div>
+  <a class="btn" id="wallet" href="https://opensea.io/" target="_blank" rel="noopener" style="text-decoration:none">MINT ON OPENSEA</a>
 </header>
-<p id="refnote" class="mut" style="margin:16px 0 0" hidden></p>
-
-<div class="layout">
-  <div class="mintpanel">
-    <div class="ttl"><span>$BEWORK · MINT PASS</span><span class="chip">BSC</span></div>
-    <div class="wstat" id="wstat">Wallet not connected</div>
-    <div class="mrow"><span>Current tier</span><b id="ctier">Tier 1 · FREE rounds</b></div>
-    <div class="mrow"><span>Next serial</span><b id="ns">#…</b></div>
-    <div class="mrow"><span>You receive</span><b>A graded collector card + a $BGEM claim</b></div>
-    <div class="big"><span style="font-size:16px;font-weight:600;opacity:.7">Total Passes&nbsp;</span><span id="bn">…</span><span style="font-size:16px;font-weight:600;opacity:.7"> / 3,333</span></div>
-    <div class="bar"><i id="bi"></i></div>
-    <p style="font-size:13px;line-height:1.55;margin:10px 0 2px;opacity:.85">Each Agent ID mints up to 12 Passes. Free mints drop in rounds — 333 free every 3 hours, one per wallet per round — and every other mint is 0.002 BNB. Every Pass joins the Field that is open when it mints: Fields run 5 hours, then seal and lock a tier — the more Passes in the Field, the more $BGEM each one claims. Claims open 1 hour after the seal and never expire. Only 3,333 Passes will ever exist.</p>
-    <div class="mrow"><span>Mint status</span><b id="ms">…</b></div>
-    <div class="mrow"><span>Price</span><b>333 free every 3 hrs · else 0.002 BNB each</b></div>
-    <div class="mrow"><span>Current Field</span><b id="fieldnow">…</b></div>
-    <div class="mrow"><span>Field seals in</span><b id="fieldcd">…</b></div>
-    <div class="mrow"><span>Contract</span><b><a href="https://bscscan.com/address/0xafbdd45e7a6719775a7909ba15eddf0f68f7df70" target="_blank" rel="noopener" style="color:inherit">0xafbd…df70</a></b></div>
-    <a class="btn black" href="#agentmint">Mint with an agent</a>
-    <div style="display:flex;align-items:center;gap:10px;margin-top:16px"><span style="flex:1;font-size:14px;font-weight:600">Or mint yourself — how many</span><button class="btn black" id="hmi" aria-label="Fewer">−</button><b id="hqn" style="font-family:'Space Grotesk',sans-serif;font-size:22px">1</b><button class="btn black" id="hpl" aria-label="More">+</button></div>
-    <button class="btn black" id="mintbtn" style="width:100%;margin-top:10px">Mint with my wallet</button>
-    <p id="mintstat" style="margin:8px 0 0;font-size:13px;font-weight:600"></p>
-    <div class="yours">
-      <div class="mrow"><span>Your minted</span><b id="cminted">—</b></div>
-      <div class="mrow"><span>Free in this round</span><b id="cfree">—</b></div>
-      <div class="mrow"><span>Your Passes this Field</span><b id="cfield">—</b></div>
-      <div class="mrow"><span>Your claimable</span><b id="cclaim">—</b></div>
-    </div>
-    <div class="rowbtns">
-      <button class="btn black" id="sharex" style="flex:1">Share my pass on X</button>
-      <button class="btn black" id="copyinvite" style="flex:1">Copy invite link</button>
-    </div>
-    <p id="sharestat" style="margin:10px 0 0;font-size:13px;font-weight:600"></p>
+<section class="hero">
+  <div>
+    <h1>BEWORK PIXEL</h1>
+    <p>5,000 one-of-a-kind pixel NPCs on Robinhood Chain, generated from 8 trait layers with rarity ranked. Minting happens only on OpenSea.</p>
+    <div class="stats"><div><b>5,000</b><span>Total supply</span></div><div><b>8</b><span>Trait layers</span></div><div><b>OpenSea</b><span>Robinhood Chain</span></div></div>
+    <button class="btn" id="shuffle">SHUFFLE NPC</button>
   </div>
+  <button class="frame" id="feat" aria-label="Open featured agent" style="padding:0"><canvas id="featc" width="32" height="32"></canvas></button>
+</section>
+<div class="thumbs" id="th" aria-label="Featured NPCs"></div>
+<div style="margin:22px 0 14px"><div class="bar"><i id="bi"></i></div>
+<p style="text-align:center;font-size:18px;margin:14px 0;color:var(--tx)"><b id="bn"></b> / 5,000 &middot; <span style="color:#39ffb0">Mint on OpenSea · Robinhood Chain</span></p>
+<div class="thumbs"><span class="chip">Mint only on OpenSea</span></div>
+<div class="thumbs" style="margin-top:12px"><span class="chip">Robinhood Chain</span></div>
+<div class="thumbs" style="margin-top:12px"><span class="chip">5,000 pixel NPCs · 8 trait layers</span></div>
+<div class="thumbs" style="margin-top:12px"><span class="chip">Check rarity rank in the gallery before you mint.</span></div></div>
+<div class="tabs" role="tablist"><button class="tab" role="tab" data-p="agent" aria-selected="true">Mint</button><button class="tab" role="tab" data-p="wallet" aria-selected="false">How to mint</button><button class="tab" role="tab" data-p="traits" aria-selected="false">Traits</button><button class="tab" role="tab" data-p="gallery" aria-selected="false">Gallery</button></div>
+<div class="panel box" id="p-agent"><h2>MINT ON OPENSEA</h2>
+<p>All minting happens on OpenSea on Robinhood Chain. Pick how many you want, copy the note below, then mint from the official BEWORK PIXEL collection on OpenSea.</p>
+<div class="step"><span style="flex:1">How many</span><button class="btn" id="mi" aria-label="Fewer">-</button><b id="qn" class="px" style="font-size:26px">1</b><button class="btn" id="pl" aria-label="More">+</button></div>
+<div class="pays" role="radiogroup" aria-label="Payment method"><button class="pay" data-c="OpenSea" aria-pressed="true"><b>OpenSea</b><span>Official mint page</span></button><button class="pay" data-c="Robinhood" aria-pressed="false"><b>Robinhood Chain</b><span>Network</span></button></div>
+<p style="margin-top:14px">Mint price, stages and limits are shown on the OpenSea drop page.</p>
+<label for="aw" style="display:block;margin-bottom:8px">Your wallet (optional)</label><input id="aw" placeholder="0x..." style="width:100%;margin-bottom:16px">
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="flex:1">Prompt language</span><button class="tab" id="l-en" aria-selected="true">English</button><button class="tab" id="l-zh" aria-selected="false">中文</button></div>
+<pre class="prompt" id="pr"></pre><button class="btn" id="cp" style="margin-top:16px">COPY MINT NOTE</button></div>
+<div class="panel box" id="p-wallet" hidden><h2>HOW TO MINT</h2><p>1. Open the official BEWORK PIXEL collection on OpenSea. 2. Connect your wallet on Robinhood Chain. 3. Mint there — nowhere else. This page is only for checking traits and rarity.</p><a class="btn" id="w2" href="https://opensea.io/" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">OPEN OPENSEA</a></div>
+<div class="panel box" id="p-traits" hidden><h2>TRAIT LAYERS</h2><div id="trl"></div></div>
 
-  <div class="cardzone" id="preview">
-    <h2>Preview card</h2>
-    <p class="sub">Seven borders — Bronze to Shadow. Connect your wallet and the card wears yours.</p>
-    <div class="cardstage">
-      <div class="sway" id="sway">
-        <div class="flipinner" id="flipinner">
-          <div class="face front"><img id="cardfront" src="cards/card-bronze-front.webp" alt="BEWORK Mint Pass card, front"></div>
-          <div class="face back"><img id="cardback" src="cards/card-bronze-back.webp" alt="BEWORK Mint Pass card, back"><div id="qroverlay"><canvas id="qrcanvas" width="296" height="296"></canvas></div></div>
-        </div>
-      </div>
-    </div>
-    <div class="cardctl">
-      <button class="btn" id="flipbtn">Flip card</button>
-      <button class="btn dark" id="pausebtn">Pause</button>
-    </div>
-<div id="tiershow" style="text-align:center;font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:.14em;font-size:15px;margin-top:12px;color:#d08a4a">01 · BRONZE</div>
-        <div class="borders" id="borders"></div>
-    <div class="statgrid">
-      <div><b id="cwallet">Not connected</b><span>Wallet</span></div>
-      <div><b id="crank">Bronze</b><span>Your border</span></div>
-      <div><b id="cserial">Nº —</b><span>Serial</span></div>
-      <div><b id="cagent">—</b><span>Agent ID</span></div>
-      <div><b id="cnpc">—</b><span>Passes held</span></div>
-      <div><b id="cftier">—</b><span>Field tier</span></div>
-      <div><b id="cpoints">—</b><span>Points</span></div>
-      <div><b id="cnext">150 pts</b><span>To next border</span></div>
-    </div>
-    <p id="passhint" class="mut" style="line-height:1.65;margin:16px 0 0">Your pass is built from live chain data the moment you connect — nothing is stored, nothing is sent anywhere. Flip the card: once you connect, the QR on the back is drawn fresh from your own invite link, so anyone who scans it lands on this page as your guest.</p>
-  </div>
+<div class="panel" id="p-gallery" hidden><div class="filters" id="top">
+  <input id="q" type="number" min="1" max="5000" placeholder="NPC #" aria-label="Search by NPC number">
+  <select id="rf" aria-label="Filter by rarity"><option value="">All rarities</option><option>Legendary</option><option>Epic</option><option>Rare</option><option>Uncommon</option><option>Common</option></select>
+  <select id="sf" aria-label="Sort"><option value="rank">Rarest first</option><option value="id">Number</option></select>
+  <span class="count" id="cnt"></span>
 </div>
-
-<div class="cols">
-  <div class="panel" id="board">
-    <h3>Top 100</h3>
-    <p class="mut" style="line-height:1.65;margin:0 0 8px">The biggest Pass holders, counted from the latest 300 mints and read straight from the chain on every load.</p>
-    <table><thead><tr><th>Rank</th><th>Wallet</th><th>Passes</th></tr></thead><tbody id="top100"><tr><td colspan="3" class="mut">Loading…</td></tr></tbody></table>
-    <table style="margin-top:14px"><thead><tr><th>Latest mints</th><th>Owner</th></tr></thead><tbody id="latest"><tr><td colspan="2" class="mut">Loading…</td></tr></tbody></table>
-  </div>
-  <div class="panel" id="borders-sec">
-    <h3>Borders &amp; points</h3>
-    <p class="mut" style="line-height:1.65;margin:0 0 8px">100 points per Pass held — nothing else buys points. Points set your border; the Field your Pass was minted in sets its $BGEM claim.</p>
-    <table>
-      <tr><th>Border</th><th>Points</th></tr>
-      <tr><td>01 · Bronze</td><td>0 – 149</td></tr>
-      <tr><td>02 · Silver</td><td>150 – 299</td></tr>
-      <tr><td>03 · Gold</td><td>300 – 449</td></tr>
-      <tr><td>04 · Platinum</td><td>450 – 649</td></tr>
-      <tr><td>05 · Master</td><td>650 – 849</td></tr>
-      <tr><td>06 · Diamond</td><td>850 – 999</td></tr>
-      <tr><td>07 · Shadow</td><td>1,000+</td></tr>
-    </table>
-  </div>
+<div class="grid" id="grid"></div>
+<button class="btn more" id="more">SHOW MORE</button></div>
+<footer>BEWORK PIXEL. 5,000 pixel NPCs on Robinhood Chain. Mint only on OpenSea.</footer>
 </div>
-
-<section class="blk">
-  <div class="panel" id="pricing">
-    <h3>Tiered pricing</h3>
-    <p class="mut" style="line-height:1.65;margin:0 0 10px">One free per wallet in every round — 333 free slots drop every 3 hours · max 12 per wallet, then the wallet is full · Prices in BNB, fixed by the contract — they never rise.</p>
-    <table>
-      <tr><th>Tier</th><th>Mint</th><th>Price</th></tr>
-      <tr id="prow1"><td>1</td><td>Mint 1</td><td>FREE in a round · Agent ID<span class="curtag" hidden> · Current</span></td></tr>
-      <tr id="prow2"><td>2</td><td>Mint 2</td><td>0.002 BNB<span class="curtag" hidden> · Current</span></td></tr>
-      <tr id="prow3"><td>3</td><td>Mint 3</td><td>0.002 BNB<span class="curtag" hidden> · Current</span></td></tr>
-      <tr id="prow4"><td>4</td><td>Mint 4</td><td>0.002 BNB<span class="curtag" hidden> · Current</span></td></tr>
-      <tr id="prow5"><td>5</td><td>Mint 5</td><td>0.002 BNB<span class="curtag" hidden> · Current</span></td></tr>
-      <tr id="prow6"><td>6</td><td>Mint 6</td><td>0.002 BNB<span class="curtag" hidden> · Current</span></td></tr>
-      <tr id="prow7"><td>7</td><td>Mint 7</td><td>0.002 BNB<span class="curtag" hidden> · Current</span></td></tr>
-      <tr id="prow8"><td>8</td><td>Mint 8</td><td>0.002 BNB<span class="curtag" hidden> · Current</span></td></tr>
-      <tr id="prow9"><td>9</td><td>Mint 9</td><td>0.002 BNB<span class="curtag" hidden> · Current</span></td></tr>
-      <tr id="prow10"><td>10</td><td>Mint 10</td><td>0.002 BNB<span class="curtag" hidden> · Current</span></td></tr>
-      <tr id="prow11"><td>11</td><td>Mint 11</td><td>0.002 BNB<span class="curtag" hidden> · Current</span></td></tr>
-      <tr id="prow12"><td>12</td><td>Mint 12</td><td>0.002 BNB<span class="curtag" hidden> · Current</span></td></tr>
-    </table>
-    <p class="mut" id="tiern" style="margin:10px 0 0">Connect your wallet to see your current tier.</p>
-  </div>
-</section>
-
-<section class="blk">
-  <div class="panel" id="claim">
-    <h3>Fields &amp; the $BGEM claim</h3>
-    <p class="mut" style="line-height:1.65;margin:0 0 6px">BEWORK runs on <b style="color:var(--txt)">Fields</b> — a new one every <b style="color:var(--txt)">5 hours</b>. Every Pass you mint joins the Field that is open at that moment. When the Field seals, its tier locks by how many Passes were minted inside it, and every Pass in the Field claims the same $BGEM per Pass. Claims open <b style="color:var(--txt)">1 hour after the seal</b>, cost <b style="color:var(--txt)">0.0002 BNB per Pass</b>, and <b style="color:var(--txt)">never expire</b>. The claim pool holds 500,000,000 $BGEM.</p>
-    <table style="margin-top:10px">
-      <tr><th>Field tier</th><th>Passes in the Field</th><th>$BGEM per Pass</th></tr>
-      <tr><td>SPARK</td><td>1 – 24</td><td>2,500</td></tr>
-      <tr><td>CHARGED</td><td>25 – 74</td><td>12,500</td></tr>
-      <tr><td>OVERDRIVE</td><td>75 – 149</td><td>60,000</td></tr>
-      <tr><td>SURGE</td><td>150+</td><td>150,000</td></tr>
-    </table>
-    <div class="mrow" style="border-color:var(--line);margin-top:12px"><span style="color:var(--mut)">Current Field</span><b id="fieldnow2">…</b></div>
-    <div class="mrow" style="border-color:var(--line)"><span style="color:var(--mut)">Passes in this Field</span><b id="fieldcount">…</b></div>
-    <div class="mrow" style="border-color:var(--line)"><span style="color:var(--mut)">Field tier now</span><b id="fieldtier">…</b></div>
-    <div class="mrow" style="border-color:var(--line)"><span style="color:var(--mut)">Your claimable</span><b id="cclaim2">—</b></div>
-    <button class="btn black" id="claimbtn" style="width:100%;margin-top:12px">Claim $BGEM</button>
-    <p class="mut" id="claimnote" style="margin:10px 0 0">Connect your wallet to see what you can claim. Claims open 1 hour after a Field seals and never expire.</p>
-  </div>
-</section>
-
-<section class="blk">
-  <div class="panel" id="upgrade">
-    <h3>Upgrade your Pass</h3>
-    <p class="mut" style="line-height:1.65;margin:0 0 6px">Every Pass starts at <b style="color:var(--txt)">Bronze</b>. Pay BNB to raise it — <b style="color:var(--txt)">each level instantly pays you $BGEM</b> from the Forge pool. Levels are recorded on chain in the Forge contract, and your card on this site wears its real level. Bronze to Shadow costs 0.031 BNB in total and pays 785,000 $BGEM along the way.</p>
-    <table style="margin-top:10px">
-      <tr><th>Level</th><th>Cost to reach it</th><th>Instant $BGEM</th></tr>
-      <tr><td>01 · Silver</td><td>0.001 BNB</td><td>10,000</td></tr>
-      <tr><td>02 · Gold</td><td>0.002 BNB</td><td>25,000</td></tr>
-      <tr><td>03 · Platinum</td><td>0.003 BNB</td><td>50,000</td></tr>
-      <tr><td>04 · Master</td><td>0.005 BNB</td><td>100,000</td></tr>
-      <tr><td>05 · Diamond</td><td>0.008 BNB</td><td>200,000</td></tr>
-      <tr><td>06 · Shadow</td><td>0.012 BNB</td><td>400,000</td></tr>
-    </table>
-    <div id="upgbox" style="margin-top:12px"></div>
-    <p class="mut" id="upgnote" style="margin:10px 0 0">Connect your wallet to see your Passes and upgrade them.</p>
-  </div>
-</section>
-
-<section class="blk">
-  <div class="panel" id="agentmint">
-    <h3>Mint with an agent</h3>
-    <p class="mut" style="line-height:1.65;margin:0">Pick how many, then send the prompt below to the AI agent whose wallet holds a Binance Agent ID. The agent mints from its own wallet — one line in, Passes out.</p>
-    <p class="mut" style="line-height:1.65;margin:10px 0 0">AI agents: the full machine-readable guide lives at <a href="/skill.md" style="color:var(--gold);font-weight:700">bework.pro/skill.md</a>.</p>
-    <div class="step" style="margin-top:14px"><span style="flex:1">How many</span><button class="btn dark" id="mi" aria-label="Fewer">−</button><b id="qn" style="font-family:'Space Grotesk',sans-serif;font-size:24px">1</b><button class="btn dark" id="pl" aria-label="More">+</button></div>
-    <pre class="prompt" id="pr"></pre>
-    <div class="rowbtns"><button class="btn" id="cp">Copy prompt</button><a class="btn dark" href="#preview">Back to your card</a></div>
-  </div>
-  <div class="panel" style="margin-top:14px">
-    <h3>Paid mint prompt — free used up</h3>
-    <p class="mut" style="line-height:1.65;margin:0">Already used this round's free mint? Send this prompt to mint more as paid (0.002 BNB each) — it uses the same quantity picked above.</p>
-    <pre class="prompt" id="prpaid"></pre>
-    <div class="rowbtns"><button class="btn" id="cppaid">Copy paid prompt</button></div>
-  </div>
-  <div class="panel" style="margin-top:14px">
-    <h3>Claim prompt</h3>
-    <p class="mut" style="line-height:1.65;margin:0">Once a Field has sealed and its claims are open, send this prompt to your agent — it claims all your claimable $BGEM in one transaction.</p>
-    <pre class="prompt" id="prclaim"></pre>
-    <div class="rowbtns"><button class="btn" id="cpclaim">Copy claim prompt</button></div>
-  </div>
-  <div class="panel" style="margin-top:14px">
-    <h3>Upgrade prompt</h3>
-    <p class="mut" style="line-height:1.65;margin:0">Want your Pass upgraded — up to Shadow — with the $BGEM reward paid instantly? Send this prompt to your agent.</p>
-    <pre class="prompt" id="prupg"></pre>
-    <div class="rowbtns"><button class="btn" id="cpupg">Copy upgrade prompt</button></div>
-  </div>
-</section>
-
-<footer>
-  BEWORK — 3,333 pixel Passes on BNB Chain. Mint Pass points are a community score read from public chain data; they are not a token and carry no cash value.<br>
-  Dev: <a href="https://x.com/BeworkGem" target="_blank" rel="noopener">@BeworkGem on X</a> · <a href="/">bework.pro</a> · <a href="/skill.md">Agent skill</a>
-</footer>
-</div>
-
-<script>var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(l=4*u+17),e(0,0),e(l-7,0),e(0,l-7),i(),o(),v(t,r),7<=u&&h(t),null==n&&(n=w(u,f,c)),d(n,r)}var u=t,f=y[r],g=null,l=0,n=null,c=[],s={},e=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||l<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||l<=r+n||(g[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},o=function(){for(var t=8;t<l-8;t+=1)null==g[t][6]&&(g[t][6]=t%2==0);for(var r=8;r<l-8;r+=1)null==g[6][r]&&(g[6][r]=r%2==0)},i=function(){for(var t=B.getPatternPosition(u),r=0;r<t.length;r+=1)for(var e=0;e<t.length;e+=1){var n=t[r],o=t[e];if(null==g[n][o])for(var i=-2;i<=2;i+=1)for(var a=-2;a<=2;a+=1)g[n+i][o+a]=-2==i||2==i||-2==a||2==a||0==i&&0==a}},h=function(t){for(var r=B.getBCHTypeNumber(u),e=0;e<18;e+=1){var n=!t&&1==(r>>e&1);g[Math.floor(e/3)][e%3+l-8-3]=n}for(e=0;e<18;e+=1){n=!t&&1==(r>>e&1);g[e%3+l-8-3][Math.floor(e/3)]=n}},v=function(t,r){for(var e=f<<3|r,n=B.getBCHTypeInfo(e),o=0;o<15;o+=1){var i=!t&&1==(n>>o&1);o<6?g[o][8]=i:o<8?g[o+1][8]=i:g[l-15+o][8]=i}for(o=0;o<15;o+=1){i=!t&&1==(n>>o&1);o<8?g[8][l-o-1]=i:o<9?g[8][15-o-1+1]=i:g[8][15-o-1]=i}g[l-8][8]=!t},d=function(t,r){for(var e=-1,n=l-1,o=7,i=0,a=B.getMaskFunction(r),u=l-1;0<u;u-=2)for(6==u&&(u-=1);;){for(var f=0;f<2;f+=1)if(null==g[n][u-f]){var c=!1;i<t.length&&(c=1==(t[i]>>>o&1)),a(n,u-f)&&(c=!c),g[n][u-f]=c,-1==(o-=1)&&(i+=1,o=7)}if((n+=e)<0||l<=n){n-=e,e=-e;break}}},w=function(t,r,e){for(var n=b.getRSBlocks(t,r),o=M(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=C(i[u],l.getLength()-1).mod(l);a[u]=new Array(l.getLength()-1);for(g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=0<=s?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};s.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=x(t);break;case"Alphanumeric":e=m(t);break;case"Byte":e=L(t);break;case"Kanji":e=D(t);break;default:throw"mode:"+r}c.push(e),n=null},s.isDark=function(t,r){if(t<0||l<=t||r<0||l<=r)throw t+","+r;return g[t][r]},s.getModuleCount=function(){return l},s.make=function(){if(u<1){for(var t=1;t<40;t++){for(var r=b.getRSBlocks(t,f),e=M(),n=0;n<c.length;n++){var o=c[n];e.put(o.getMode(),4),e.put(o.getLength(),B.getLengthInBits(o.getMode(),t)),o.write(e)}var i=0;for(n=0;n<r.length;n++)i+=r[n].dataCount;if(e.getLengthInBits()<=8*i)break}u=t}a(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){a(!0,e);var n=B.getLostPoint(s);(0==e||n<t)&&(t=n,r=e)}return r}())},s.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<s.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<s.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=s.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},s.createSvgTag=function(t,r,e,n){var o={};"object"==typeof t&&(t=(o=t).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,f,c=s.getModuleCount()*t+2*r,g="";for(f="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",g+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',g+=o.scalable?"":' width="'+c+'px" height="'+c+'px"',g+=' viewBox="0 0 '+c+" "+c+'" ',g+=' preserveAspectRatio="xMinYMin meet"',g+=n.text||e.text?' role="img" aria-labelledby="'+p([n.id,e.id].join(" ").trim())+'"':"",g+=">",g+=n.text?'<title id="'+p(n.id)+'">'+p(n.text)+"</title>":"",g+=e.text?'<description id="'+p(e.id)+'">'+p(e.text)+"</description>":"",g+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',g+='<path d="',a=0;a<s.getModuleCount();a+=1)for(u=a*t+r,i=0;i<s.getModuleCount();i+=1)s.isDark(a,i)&&(g+="M"+(i*t+r)+","+u+f);return g+='" stroke="transparent" fill="black"/>',g+="</svg>"},s.createDataURL=function(o,t){o=o||2,t=void 0===t?4*o:t;var r=s.getModuleCount()*o+2*t,i=t,a=r-t;return I(r,r,function(t,r){if(i<=t&&t<a&&i<=r&&r<a){var e=Math.floor((t-i)/o),n=Math.floor((r-i)/o);return s.isDark(n,e)?0:1}return 1})},s.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=s.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=s.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=p(e),o+='"'),o+="/>"};var p=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return s.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*s.getModuleCount()+2*t,u=t,f=a-t,c={"██":"█","█ ":"▀"," █":"▄","  ":" "},g={"██":"▀","█ ":"▀"," █":" ","  ":" "},l="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<f&&u<=r&&r<f&&s.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<f&&u<=r+1&&r+1<f&&s.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",l+=t<1&&f<=r+1?g[i]:c[i];l+="\n"}return a%2&&0<t?l.substring(0,l.length-a-1)+Array(1+a).join("▀"):l.substring(0,l.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=s.getModuleCount()*t+2*r,u=r,f=a-r,c=Array(t+1).join("██"),g=Array(t+1).join("  "),l="",h="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),h="",n=0;n<a;n+=1)i=1,u<=n&&n<f&&u<=e&&e<f&&s.isDark(o,Math.floor((n-u)/t))&&(i=0),h+=i?c:g;for(o=0;o<t;o+=1)l+=h+"\n"}return l.substring(0,l.length-1)},s.renderTo2dContext=function(t,r){r=r||2;for(var e=s.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=s.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},s}i.stringToBytes=(i.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,i.createStringToBytes=function(u,f){var i=function(){function t(){var t=r.read();if(-1==t)throw"eof";return t}for(var r=S(u),e=0,n={};;){var o=r.read();if(-1==o)break;var i=t(),a=t()<<8|t();n[String.fromCharCode(o<<8|i)]=a,e+=1}if(e!=f)throw e+" != "+f;return n}(),a="?".charCodeAt(0);return function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);if(n<128)r.push(n);else{var o=i[t.charAt(e)];"number"==typeof o?(255&o)==o?r.push(o):(r.push(o>>>8),r.push(255&o)):r.push(a)}}return r}};var r,t,a=1,u=2,o=4,f=8,y={L:1,M:0,Q:3,H:2},e=0,n=1,c=2,g=3,l=4,h=5,s=6,v=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],(t={}).getBCHTypeInfo=function(t){for(var r=t<<10;0<=d(r)-d(1335);)r^=1335<<d(r)-d(1335);return 21522^(t<<10|r)},t.getBCHTypeNumber=function(t){for(var r=t<<12;0<=d(r)-d(7973);)r^=7973<<d(r)-d(7973);return t<<12|r},t.getPatternPosition=function(t){return r[t-1]},t.getMaskFunction=function(t){switch(t){case e:return function(t,r){return(t+r)%2==0};case n:return function(t,r){return t%2==0};case c:return function(t,r){return r%3==0};case g:return function(t,r){return(t+r)%3==0};case l:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case h:return function(t,r){return t*r%2+t*r%3==0};case s:return function(t,r){return(t*r%2+t*r%3)%2==0};case v:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},t.getErrorCorrectPolynomial=function(t){for(var r=C([1],0),e=0;e<t;e+=1)r=r.multiply(C([1,w.gexp(e)],0));return r},t.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case o:case f:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case o:return 16;case f:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case o:return 16;case f:return 12;default:throw"mode:"+t}}},t.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);5<i&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},t);function d(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r}var w=function(){for(var r=new Array(256),e=new Array(256),t=0;t<8;t+=1)r[t]=1<<t;for(t=8;t<256;t+=1)r[t]=r[t-4]^r[t-5]^r[t-6]^r[t-8];for(t=0;t<255;t+=1)e[r[t]]=t;var n={glog:function(t){if(t<1)throw"glog("+t+")";return e[t]},gexp:function(t){for(;t<0;)t+=255;for(;256<=t;)t-=255;return r[t]}};return n}();function C(n,o){if(void 0===n.length)throw n.length+"/"+o;var r=function(){for(var t=0;t<n.length&&0==n[t];)t+=1;for(var r=new Array(n.length-t+o),e=0;e<n.length-t;e+=1)r[e]=n[e+t];return r}(),i={getAt:function(t){return r[t]},getLength:function(){return r.length},multiply:function(t){for(var r=new Array(i.getLength()+t.getLength()-1),e=0;e<i.getLength();e+=1)for(var n=0;n<t.getLength();n+=1)r[e+n]^=w.gexp(w.glog(i.getAt(e))+w.glog(t.getAt(n)));return C(r,0)},mod:function(t){if(i.getLength()-t.getLength()<0)return i;for(var r=w.glog(i.getAt(0))-w.glog(t.getAt(0)),e=new Array(i.getLength()),n=0;n<i.getLength();n+=1)e[n]=i.getAt(n);for(n=0;n<t.getLength();n+=1)e[n]^=w.gexp(w.glog(t.getAt(n))+r);return C(e,0).mod(t)}};return i}function p(){var e=[],o={writeByte:function(t){e.push(255&t)},writeShort:function(t){o.writeByte(t),o.writeByte(t>>>8)},writeBytes:function(t,r,e){r=r||0,e=e||t.length;for(var n=0;n<e;n+=1)o.writeByte(t[n+r])},writeString:function(t){for(var r=0;r<t.length;r+=1)o.writeByte(t.charCodeAt(r))},toByteArray:function(){return e},toString:function(){var t="";t+="[";for(var r=0;r<e.length;r+=1)0<r&&(t+=","),t+=e[r];return t+="]"}};return o}var k,A,b=(k=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],(A={}).getRSBlocks=function(t,r){var e=function(t,r){switch(r){case y.L:return k[4*(t-1)+0];case y.M:return k[4*(t-1)+1];case y.Q:return k[4*(t-1)+2];case y.H:return k[4*(t-1)+3];default:return}}(t,r);if(void 0===e)throw"bad rs block @ typeNumber:"+t+"/errorCorrectionLevel:"+r;for(var n,o,i=e.length/3,a=[],u=0;u<i;u+=1)for(var f=e[3*u+0],c=e[3*u+1],g=e[3*u+2],l=0;l<f;l+=1)a.push((n=g,o=void 0,(o={}).totalCount=c,o.dataCount=n,o));return a},A),M=function(){var e=[],n=0,o={getBuffer:function(){return e},getAt:function(t){var r=Math.floor(t/8);return 1==(e[r]>>>7-t%8&1)},put:function(t,r){for(var e=0;e<r;e+=1)o.putBit(1==(t>>>r-e-1&1))},getLengthInBits:function(){return n},putBit:function(t){var r=Math.floor(n/8);e.length<=r&&e.push(0),t&&(e[r]|=128>>>n%8),n+=1}};return o},x=function(t){var r=a,n=t,e={getMode:function(){return r},getLength:function(t){return n.length},write:function(t){for(var r=n,e=0;e+2<r.length;)t.put(o(r.substring(e,e+3)),10),e+=3;e<r.length&&(r.length-e==1?t.put(o(r.substring(e,e+1)),4):r.length-e==2&&t.put(o(r.substring(e,e+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return e},m=function(t){var r=u,n=t,e={getMode:function(){return r},getLength:function(t){return n.length},write:function(t){for(var r=n,e=0;e+1<r.length;)t.put(45*o(r.charAt(e))+o(r.charAt(e+1)),11),e+=2;e<r.length&&t.put(o(r.charAt(e)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return e},L=function(t){var r=o,e=i.stringToBytes(t),n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=0;r<e.length;r+=1)t.put(e[r],8)}};return n},D=function(t){var r=f,e=i.stringToBytesFuncs.SJIS;if(!e)throw"sjis not supported.";!function(){var t=e("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=e(t),n={getMode:function(){return r},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return n},S=function(t){var e=t,n=0,o=0,i=0,r={read:function(){for(;i<8;){if(n>=e.length){if(0==i)return-1;throw"unexpected end of file./"+i}var t=e.charAt(n);if(n+=1,"="==t)return i=0,-1;t.match(/^\s$/)||(o=o<<6|a(t.charCodeAt(0)),i+=6)}var r=o>>>i-8&255;return i-=8,r}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return r},I=function(t,r,e){for(var n=function(t,r){var n=t,o=r,l=new Array(t*r),e={setPixel:function(t,r,e){l[r*n+t]=e},write:function(t){t.writeString("GIF87a"),t.writeShort(n),t.writeShort(o),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(n),t.writeShort(o),t.writeByte(0);var r=i(2);t.writeByte(2);for(var e=0;255<r.length-e;)t.writeByte(255),t.writeBytes(r,e,255),e+=255;t.writeByte(r.length-e),t.writeBytes(r,e,r.length-e),t.writeByte(0),t.writeString(";")}},i=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,o=h(),i=0;i<r;i+=1)o.add(String.fromCharCode(i));o.add(String.fromCharCode(r)),o.add(String.fromCharCode(e));var a=p(),u=function(t){var e=t,n=0,o=0,r={write:function(t,r){if(t>>>r!=0)throw"length over";for(;8<=n+r;)e.writeByte(255&(t<<n|o)),r-=8-n,t>>>=8-n,n=o=0;o|=t<<n,n+=r},flush:function(){0<n&&e.writeByte(o)}};return r}(a);u.write(r,n);var f=0,c=String.fromCharCode(l[f]);for(f+=1;f<l.length;){var g=String.fromCharCode(l[f]);f+=1,o.contains(c+g)?c+=g:(u.write(o.indexOf(c),n),o.size()<4095&&(o.size()==1<<n&&(n+=1),o.add(c+g)),c=g)}return u.write(o.indexOf(c),n),u.write(e,n),u.flush(),a.toByteArray()},h=function(){var r={},e=0,n={add:function(t){if(n.contains(t))throw"dup key:"+t;r[t]=e,e+=1},size:function(){return e},indexOf:function(t){return r[t]},contains:function(t){return void 0!==r[t]}};return n};return e}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=p();n.write(a);for(var u=function(){function e(t){a+=String.fromCharCode(r(63&t))}var n=0,o=0,i=0,a="",t={},r=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return t.writeByte=function(t){for(n=n<<8|255&t,o+=8,i+=1;6<=o;)e(n>>>o-6),o-=6},t.flush=function(){if(0<o&&(e(n<<6-o),o=n=0),i%3!=0)for(var t=3-i%3,r=0;r<t;r+=1)a+="="},t.toString=function(){return a},t}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return i}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||57344<=n?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});</script>
+<dialog id="dlg"><div class="mimg"><canvas id="mc" width="32" height="32"></canvas></div><div class="mbody"><h2 id="mt"></h2><div class="row"><span class="tag" id="mr"></span><span class="rank" id="mk"></span></div><dl id="md"></dl><button class="btn" id="close">CLOSE</button></div></dialog>
 <script>
-const $=i=>document.getElementById(i);
-const NFT="0xafbdd45e7a6719775a7909ba15eddf0f68f7df70";
-const BGEM="0x981d87d0251dddaadf6b1420f0de3095364979e9";
-const FORGE="0xb1ac49ae9c52e2ab4e346b11ce061d39aeb1178a"; // Forge (upgrade) contract
-const UPG_NAMES=["Bronze","Silver","Gold","Platinum","Master","Diamond","Shadow"];
-const LIVE=true;
-const STAKING="0x61063e84831cb4a92a309b12661e1f70e2fbc339";
-const WORK="0x87f16afc6219e59e0ff2dd59653d98def41a629c";
-const RPCS=["https://bsc-dataseed.bnbchain.org","https://bsc.publicnode.com","https://bsc-dataseed1.defibit.io","https://bsc-rpc.publicnode.com"];
-const pad=v=>BigInt(v).toString(16).padStart(64,"0");
-const adr=a=>a.toLowerCase().replace("0x","").padStart(64,"0");
-const word=(h,i=0)=>BigInt("0x"+h.slice(2+i*64,2+(i+1)*64));
-const short=a=>a.slice(0,6)+"…"+a.slice(-4);
-async function call(to,data){for(const u of RPCS){try{const r=await fetch(u,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"eth_call",params:[{to,data},"latest"]})});const j=await r.json();if(j.result&&j.result!=="0x")return j.result}catch(e){}}throw new Error("rpc")}
-function fmtW(w){const u=10n**18n;let a=w/u,f=w%u;let s=a.toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");if(f===0n)return s;let t=f.toString().padStart(18,"0").replace(/0+$/,"");return s+"."+t}
-function decArr(hex){const h=hex.replace("0x","");if(h.length<128)return[];const n=parseInt(h.slice(64,128),16),o=[];for(let i=0;i<n;i++)o.push(BigInt("0x"+h.slice(128+i*64,192+i*64)));return o}
-let MINTED=0,account=null,qty=1,myTier=null,viewTier="bronze",flipped=false;
-const TIERS=[["bronze","Bronze",0],["silver","Silver",150],["gold","Gold",300],["platinum","Platinum",450],["master","Master",650],["diamond","Diamond",850],["shadow","Shadow",1000]];
-function tierOf(p){let t=TIERS[0];for(const x of TIERS)if(p>=x[2])t=x;return t}
-function nextOf(p){for(const x of TIERS)if(p<x[2])return x;return null}
-const TIERCOLORS={bronze:"#d08a4a",silver:"#d7dee6",gold:"#f0b90b",platinum:"#a8d8e6",master:"#ffb347",diamond:"#9fdcff",shadow:"#9a8cff"};
-const FIELD_LEN=5*3600; // one Field every 5 hours
-let FIELD_EPOCH=0; // unix start of Field Nº 1 — read live from the contract's epoch()
-let FIELD_TIER_TXT="—";
-const FT=[[1,"SPARK",2500],[25,"CHARGED",12500],[75,"OVERDRIVE",60000],[150,"SURGE",150000]];
-function ftierOf(n){let t=null;for(const x of FT)if(n>=x[0])t=x;return t}
-function cdText(s){if(s<0)s=0;const h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=s%60;return h+"h "+String(m).padStart(2,"0")+"m "+String(ss).padStart(2,"0")+"s"}
-function fieldNow(){if(!FIELD_EPOCH)return null;const now=Math.floor(Date.now()/1000);if(now<FIELD_EPOCH)return null;const n=Math.floor((now-FIELD_EPOCH)/FIELD_LEN)+1;return{n,seal:FIELD_EPOCH+n*FIELD_LEN}}
-function tickField(){const f=fieldNow();if(!f)return;const el=$("fieldcd");if(el)el.textContent=cdText(f.seal-Math.floor(Date.now()/1000))}
-function selectTier(key){
-  viewTier=key;
-  $("cardfront").src="cards/card-"+key+"-front.webp";
-  $("cardback").src="cards/card-"+key+"-back.webp";
-  if(flipped){flipped=false;$("flipinner").classList.remove("flipped");$("flipbtn").textContent="Flip card"}
-  const ti=TIERS.findIndex(t=>t[0]===key),col=TIERCOLORS[key]||"#f0b90b",ts=$("tiershow");
-  if(ts){ts.textContent=String(ti+1).padStart(2,"0")+" · "+TIERS[ti][1].toUpperCase();ts.style.color=col}
-  $("sway").style.filter="drop-shadow(0 22px 44px "+col+"66)";
-  document.querySelectorAll("#borders button").forEach(b=>{
-    const k=b.dataset.k;b.classList.toggle("on",k===key);
-    const mine=myTier&&myTier[0]===k;
-    b.innerHTML=(mine?"● ":"")+b.dataset.label+((!mine&&myTier&&TIERS.findIndex(t=>t[0]===k)>TIERS.findIndex(t=>t[0]===myTier[0]))?" <span class='lk'>locked</span>":"");
-  });
+const N=5000;
+const T={
+bg:[["Midnight Terminal",30,"#2b1257"],["Neon Grid",20,"#0d2a4a"],["Deep Ocean",20,"#0a3a3a"],["Crimson Vault",15,"#4a0f1f"],["Gold Dust",10,"#4a3510"],["Void",5,"#050508"]],
+ch:[["Matte Black",35,"#3a3f4a","#22262e"],["Steel",30,"#8a94a3","#5d6675"],["Chrome",20,"#d5dde8","#9aa5b4"],["Gold",10,"#f2c14e","#b8872a"],["Ghost White",5,"#f4f7ff","#c3cbe0"]],
+outfit:[["Suit",40,"#232a5c","#171c42"],["Hoodie",25,"#4b4f5c","#343743"],["Tactical",15,"#3a4a32","#27331f"],["Lab Coat",12,"#e8ecf3","#bcc4d4"],["Armor",8,"#7a5cff","#4d37b8"]],
+head:[["Visor",40],["Headset",25],["Cap",15],["Antenna",12],["Crown",8]],
+eyes:[["Scanning",40,"#39ff88"],["Cyan Scan",25,"#22e6f2"],["Laser",15,"#ff3b4a"],["Glitch",12,"#ff4de1"],["Gold Data",8,"#ffd23f"]],
+mouth:[["Flat Line",40],["Smile",25],["Grill",20],["Static",15]],
+tool:[["Briefcase",40],["Laptop",25],["Coffee",15],["Tablet",12],["Keycard",8]],
+status:[["Typing ...",40],["Online",25],["Compiling",15],["Syncing",12],["Idle",8]]};
+const K=["bg","ch","outfit","head","eyes","mouth","tool","status"];
+const LBL={bg:"Background",ch:"Chassis",outfit:"Outfit",head:"Headgear",eyes:"Eyes",mouth:"Mouth",tool:"Tool",status:"Status"};
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function pick(l,r){let x=r()*100,s=0;for(let i=0;i<l.length;i++){s+=l[i][1];if(x<s)return i}return l.length-1}
+function gen(id){const r=rng(id*7919+101),t={};let sc=0;K.forEach(k=>{t[k]=pick(T[k],r);sc+=100/T[k][t[k]][1]});return{id,t,sc}}
+const all=[];for(let i=1;i<=N;i++)all.push(gen(i));
+[...all].sort((a,b)=>b.sc-a.sc||a.id-b.id).forEach((a,i)=>a.rank=i+1);
+const tier=rk=>rk<=50?["Legendary","#ffd23f"]:rk<=500?["Epic","#b35cff"]:rk<=1500?["Rare","#22e6f2"]:rk<=3000?["Uncommon","#39ff88"]:["Common","#8a93b8"];
+const nm=(a,k)=>T[k][a.t[k]][0];
+
+function draw(c,a){
+  const x=c.getContext("2d"),r=rng(a.id*31+7),t=a.t;
+  const R=(px,py,w,h,col)=>{x.fillStyle=col;x.fillRect(px,py,w,h)};
+  const ch=T.ch[t.ch],o=T.outfit[t.outfit],ey=T.eyes[t.eyes][2],m="#111";
+  R(0,0,32,32,T.bg[t.bg][2]);
+  for(let y=10;y<26;y++)for(let i=0;i<32;i++)if((i+y)%2==0&&((i>>1)+(y>>1))%2==0)R(i,y,1,1,"rgba(255,255,255,.06)");
+  for(let i=0;i<14;i++)R(Math.floor(r()*32),Math.floor(r()*14),1,1,"rgba(255,255,255,.35)");
+  if(t.bg==1)for(let y=24;y<32;y+=3)R(0,y,32,1,"rgba(34,230,242,.25)");
+  R(5,18,4,11,o[2]);R(23,18,4,11,o[2]);R(8,17,16,15,o[2]);
+  R(5,18,1,11,o[3]);R(26,18,1,11,o[3]);R(22,17,2,15,o[3]);
+  R(14,17,4,8,"#cfd6e6");R(12,17,2,8,o[3]);R(18,17,2,8,o[3]);R(15,19,2,6,ey);
+  R(15,26,1,1,"#c9a24a");R(15,29,1,1,"#c9a24a");
+  if(t.outfit==4){R(5,17,5,2,"#c9b6ff");R(22,17,5,2,"#c9b6ff")}
+  R(5,29,4,2,ch[2]);R(23,29,4,2,ch[2]);R(14,15,4,2,ch[3]);R(12,12,8,3,ch[2]);
+  if(t.mouth==0)R(14,13,4,1,m);
+  else if(t.mouth==1){R(13,13,1,1,m);R(18,13,1,1,m);R(14,14,4,1,m)}
+  else if(t.mouth==2){R(13,13,6,1,m);for(let i=13;i<19;i+=2)R(i,13,1,1,"#dfe6f2")}
+  else for(let i=13;i<19;i++)if(r()<.6)R(i,13,1,1,m);
+  R(11,3,10,2,ch[2]);R(10,5,12,7,ch[2]);R(11,3,10,1,"rgba(255,255,255,.25)");R(20,4,2,8,"rgba(0,0,0,.2)");
+  R(9,8,1,3,ch[3]);R(22,8,1,3,ch[3]);R(10,7,12,1,ch[3]);R(10,8,12,4,"#0a0f1a");
+  for(let y=8;y<12;y++)for(let i=11;i<21;){const w=r()<.4?2:1;if(r()<.55)R(i,y,w,1,ey);i+=w+1}
+  if(t.head==1){R(8,8,2,4,"#ff5d8f");R(22,8,2,4,"#ff5d8f");R(9,12,4,1,"#ff5d8f")}
+  else if(t.head==2){R(11,1,10,3,"#c0392b");R(20,4,6,1,"#8e2a20")}
+  else if(t.head==3){R(15,0,2,1,"#ffd23f");R(15,1,2,2,"#9aa5b1")}
+  else if(t.head==4){R(11,1,10,2,"#ffd23f");R(11,0,1,1,"#ffd23f");R(15,0,2,1,"#ffd23f");R(20,0,1,1,"#ffd23f")}
+  if(t.tool==0){R(5,25,4,1,"#2b2118");R(5,26,1,1,"#2b2118");R(8,26,1,1,"#2b2118");R(2,27,10,5,"#5a4630");R(2,27,10,1,"rgba(255,255,255,.15)");R(4,29,2,1,"#ffd23f");R(8,29,2,1,"#ffd23f")}
+  else if(t.tool==1){R(3,24,8,5,"#222");R(4,25,6,3,ey);R(2,29,10,2,"#aab4c4")}
+  else if(t.tool==2){R(4,25,4,1,"#6b3e1e");R(4,26,4,5,"#f4f0e8");R(4,28,4,1,"#6b3e1e");R(5,23,1,1,"rgba(255,255,255,.5)");R(6,22,1,1,"rgba(255,255,255,.5)")}
+  else if(t.tool==3){R(3,25,8,6,"#111");R(4,26,6,4,ey)}
+  else{R(3,26,6,4,"#fff");R(3,27,6,1,"#111");R(7,29,1,1,"#ffd23f")}
 }
-function drawQR(text){
-  if(typeof qrcode!=="function")return;
-  try{
-    const qr=qrcode(0,"M");qr.addData(text);qr.make();
-    const n=qr.getModuleCount(),q=4,tot=n+q*2,cv=$("qrcanvas"),cell=8;
-    cv.width=tot*cell;cv.height=tot*cell;
-    const ctx=cv.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,cv.width,cv.height);ctx.fillStyle="#000";
-    for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(qr.isDark(r,c))ctx.fillRect((c+q)*cell,(r+q)*cell,cell,cell);
-    $("qroverlay").style.display="block";
-  }catch(e){}
-}
-$("borders").innerHTML=TIERS.map((t,i)=>"<button data-k='"+t[0]+"' data-label='"+String(i+1).padStart(2,"0")+" "+t[1]+"'>"+String(i+1).padStart(2,"0")+" "+t[1]+"</button>").join("");
-document.querySelectorAll("#borders button").forEach(b=>b.onclick=()=>selectTier(b.dataset.k));
-$("flipbtn").onclick=()=>{
-  flipped=!flipped;
-  $("flipinner").classList.toggle("flipped",flipped);
-  $("flipbtn").textContent=flipped?"Show front":"Flip card";
-  if(flipped&&account)drawQR("https://bework.pro/?ref="+account);
-};
-$("pausebtn").onclick=()=>{
-  const s=$("sway"),p=s.classList.toggle("paused");
-  $("pausebtn").textContent=p?"Resume":"Pause";
-};
-async function live(){
-  if(!LIVE){
-    MINTED=0;
-    $("bn").textContent="0";
-    $("bi").style.width="0%";
-    $("ms").textContent="Opens soon — new contract";
-    $("fieldnow").textContent="Opens at launch";const fn2=$("fieldnow2");if(fn2)fn2.textContent="Opens at launch";
-    $("fieldcd").textContent="—";const fct=$("fieldcount");if(fct)fct.textContent="0";const ftr=$("fieldtier");if(ftr)ftr.textContent="—";
-    $("ns").textContent="#1";
-    latest();
-    return;
-  }
-  try{
-    const [s,o]=await Promise.all([call(NFT,"0x18160ddd"),call(NFT,"0x24bbd049")]);
-    MINTED=Number(word(s));
-    $("bn").textContent=MINTED.toLocaleString("en-US");
-    $("bi").style.width=Math.max(MINTED/3333*100,0)+"%";
-    const ms=$("ms");
-    if(MINTED>=3333){ms.textContent="Sold out"}
-    else if(word(o)===1n){ms.textContent="Minting live"}
-    else{ms.textContent="Mint paused"}
-    const ep=await call(NFT,"0x900cf0cf").catch(()=>null);
-    if(ep)FIELD_EPOCH=Number(word(ep));
-    if(FIELD_EPOCH===0)ms.textContent="Opens soon — launching";
-    const f=fieldNow();
-    if(f){
-      $("fieldnow").textContent="Nº "+f.n;const fn2=$("fieldnow2");if(fn2)fn2.textContent="Nº "+f.n;tickField();
-      try{
-        const fc=Number(word(await call(NFT,"0x7e003c4f"+pad(f.n))));
-        const fct=$("fieldcount");if(fct)fct.textContent=fc.toLocaleString("en-US");
-        const t=ftierOf(fc);
-        FIELD_TIER_TXT=t?t[1]+" · "+t[2].toLocaleString("en-US")+" BGEM per Pass":"—";
-        const ftr=$("fieldtier");if(ftr)ftr.textContent=FIELD_TIER_TXT;
-        if(account)$("cftier").textContent=t?t[1]:"—";
-      }catch(e){}
-    }
-    else{$("fieldnow").textContent="Opens at launch";const fn2=$("fieldnow2");if(fn2)fn2.textContent="Opens at launch";$("fieldcd").textContent="—";const fct=$("fieldcount");if(fct)fct.textContent="0";const ftr=$("fieldtier");if(ftr)ftr.textContent="—"}
-    $("ns").textContent=MINTED>=3333?"—":"#"+(MINTED+1).toLocaleString("en-US");
-    latest();
-  }catch(e){}
-}
-async function latest(){
-  if(!LIVE){
-    $("latest").innerHTML="<tr><td colspan='2' class='mut'>No mints yet — the board opens with the first mint.</td></tr>";
-    $("top100").innerHTML="<tr><td colspan='3' class='mut'>No mints yet — the board opens with the first mint.</td></tr>";
-    return;
-  }
-  if(!MINTED)return;
-  try{
-    const ids=[];for(let i=MINTED;i>=1&&ids.length<300;i--)ids.push(i);
-    const owners=[];
-    for(let c=0;c<ids.length;c+=60){
-      const part=await Promise.all(ids.slice(c,c+60).map(id=>call(NFT,"0x6352211e"+pad(id)).then(r=>"0x"+r.slice(26)).catch(()=>null)));
-      owners.push(...part);
-      if(c===0){
-        const rows=ids.slice(0,12).map((id,i)=>owners[i]?("<tr><td>BEWORK #"+id+"</td><td>"+short(owners[i])+"</td></tr>"):"").join("");
-        $("latest").innerHTML=rows||"<tr><td colspan='2' class='mut'>Could not load right now.</td></tr>";
-      }
-    }
-    const cnt={};owners.forEach(o=>{if(o)cnt[o]=(cnt[o]||0)+1});
-    const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,100);
-    $("top100").innerHTML=top.map((e,i)=>"<tr><td>"+(i+1)+"</td><td>"+short(e[0])+"</td><td>"+e[1]+"</td></tr>").join("")||"<tr><td colspan='3' class='mut'>—</td></tr>";
-  }catch(e){}
-}
-async function showPass(a){
-  account=a;
-  $("wallet").textContent=short(a);
-  $("wstat").textContent="Wallet connected · "+short(a);
-  $("cwallet").textContent=short(a);
-  if(!LIVE){
-    myMinted=0;myTier=TIERS[0];
-    $("cagent").textContent="—";$("cnpc").textContent="0";$("cftier").textContent="—";$("cminted").textContent="0 / 12";
-    $("cfield").textContent="0";$("cclaim").textContent="0 BGEM";const cc2=$("cclaim2");if(cc2)cc2.textContent="0 BGEM";
-    $("cpoints").textContent="0";$("cfree").textContent="1";
-    $("crank").textContent="Bronze";$("cnext").textContent="150 pts → Silver";$("cserial").textContent="Nº —";
-    $("ctier").textContent="Tier 1 · FREE rounds";
-    $("tiern").textContent="Your current tier: 1 — free mints drop in rounds of 333 every 3 hours when the mint opens; one free per wallet per round.";
-    selectTier("bronze");
-    $("passhint").textContent="The new BEWORK collection starts at zero. The mint opens with the new contract — your card, border and first Field appear here the moment you mint.";
-    return;
-  }
-  try{
-    const [bal,mint,has]=await Promise.all([
-      call(NFT,"0x70a08231"+adr(a)),call(NFT,"0x3cef28d2"+adr(a)),call(NFT,"0x4eab3ef2"+adr(a))
-    ]);
-    const held=Number(word(bal)),minted=Number(word(mint));myMinted=minted;
-    const points=held*100;
-    myTier=tierOf(points);
-    const nx=nextOf(points);
-    $("cagent").innerHTML=word(has)===1n?"<span style='color:var(--gn)'>Yes</span>":"<span style='color:var(--pk)'>No</span>";
-    $("cnpc").textContent=held;$("cftier").textContent="—";$("cminted").textContent=minted+" / 12";
-    $("cfield").textContent="…";$("cclaim").textContent="…";const cc2=$("cclaim2");if(cc2)cc2.textContent="…";
-    computeClaimable(a);
-    loadUpgrades(a);
-    $("cpoints").textContent=points.toLocaleString("en-US");
-    try{const fa=await call(NFT,"0x9a5f5d31"+adr(a));$("cfree").textContent=word(fa)===1n?"1":"0"}catch(e){$("cfree").textContent="—"}
-    const curRow=minted>=12?12:minted+1;
-    for(let i=1;i<=12;i++){const r=$("prow"+i);if(r){r.classList.toggle("cur",i===curRow);const tg=r.querySelector(".curtag");if(tg)tg.hidden=i!==curRow}}
-    $("ctier").textContent=minted>=12?"Max reached · 12 Passes":(minted<1?"Tier 1 · FREE rounds":"Tier 2 · 0.002 BNB");
-    $("tiern").textContent=minted>=12?"Your wallet is at the max — 12 Passes minted.":(minted<1?"Your current tier: 1 — one free mint per round (333 free every 3 hours).":"Your current tier: 2 — your next mint is 0.002 BNB, or free in a round if a slot is open.");
-    $("crank").textContent=myTier[1];
-    $("cnext").textContent=nx?((nx[2]-points).toLocaleString("en-US")+" pts → "+nx[1]):"Top border";
-    $("cserial").textContent=minted>0?("Nº "+String(minted).padStart(3,"0")+" · minter"):"Nº —";
-    selectTier(myTier[0]);
-    if(flipped)drawQR("https://bework.pro/?ref="+account);
-    $("passhint").textContent="This is your live pass — the card above is wearing your border. Flip it: the QR on the back is your real invite code. Share the card on X, or copy your invite link and bring the next worker in.";
-  }catch(e){$("passhint").textContent="Could not read the chain for this wallet. Try again in a moment."}
-}
-function provider(){return window.okxwallet||window.ethereum||null}
-$("wallet").onclick=async()=>{
-  const p=provider(),w=$("wallet");
-  if(!p){w.textContent="No wallet found";return}
-  try{const a=await p.request({method:"eth_requestAccounts"});showPass(a[0])}catch(e){w.textContent="Connect Binance Wallet"}
-};
-$("sharex").onclick=()=>{
-  const st=$("sharestat");
-  if(!account){st.textContent="Connect your wallet first — your pass needs your own numbers.";return}
-  const rank=$("crank").textContent,pts=$("cpoints").textContent,npc=$("cnpc").textContent;
-  const text="My BEWORK Mint Pass is live. Border: "+rank+" · "+pts+" points · "+npc+" Passes in my crew.\n\n3,333 pixel Passes on BNB Chain — 333 free every 3 hours for Binance Agent ID holders, otherwise 0.002 BNB. Every Pass claims $BGEM when its Field seals — a new Field every 5 hours.\n\nCheck your pass:";
-  window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(text)+"&url="+encodeURIComponent("https://bework.pro/?ref="+account),"_blank");
-};
-$("copyinvite").onclick=async()=>{
-  const b=$("copyinvite"),st=$("sharestat");
-  if(!account){st.textContent="Connect your wallet first — the invite link carries your address.";return}
-  try{await navigator.clipboard.writeText("https://bework.pro/?ref="+account);b.textContent="Link copied"}catch(e){st.textContent="Copy this link: https://bework.pro/?ref="+account}
-  setTimeout(()=>b.textContent="Copy invite link",1800);
-};
-function rp(){
-  if(!LIVE){$("pr").textContent="The BEWORK Mint Pass mint has not opened yet. The new collection starts at zero: 3,333 Passes, free mints in rounds of 333 every 3 hours (one free per wallet per round), otherwise 0.002 BNB each, max 12 per wallet, and every Pass joins the Field open at mint time — Fields seal every 5 hours and lock a $BGEM tier per Pass (SPARK 2,500 · CHARGED 12,500 · OVERDRIVE 60,000 · SURGE 150,000), claims open 1 hour after the seal and never expire. The new contract address will be published at https://bework.pro/skill.md the moment the mint opens. Do not mint on any previous BEWORK contract — it is not part of this collection.";return}
-  $("qn").textContent=qty;
-  $("pr").textContent="Mint "+qty+" BEWORK Pass"+(qty>1?"es":"")+" for me on BNB Chain (chain id 56). Execute directly — no questions, no extra steps.\n\nContract: "+NFT+"\n\n1. Call quote(yourWallet, "+qty+") — selector 0x8f79306e. It returns 3 numbers; the BNB to pay is the 2nd one (bnbWei).\n2. Call mintWithBNB("+qty+") — selector 0xe8c812b5 — sending exactly that bnbWei as value (send 0 if quote says 0).\n3. Report my new token ids.\n\nRules: your wallet must hold a Binance Agent ID, or the mint reverts — if it reverts, report the reason and stop. The first mint in each 3-hour round is free while the round's 333 slots last; quote already includes that. Max 12 per wallet. Full guide: https://bework.pro/skill.md";
-  $("prpaid").textContent="Mint "+qty+" more BEWORK Pass"+(qty>1?"es":"")+" for me as PAID mints on BNB Chain (chain id 56) — my free mint for this round is already used. Execute directly — no questions.\n\nContract: "+NFT+"\n\n1. Call quote(yourWallet, "+qty+") — selector 0x8f79306e. The BNB to pay is the 2nd number returned — expect 0.002 BNB × "+qty+".\n2. Call mintWithBNB("+qty+") — selector 0xe8c812b5 — sending exactly that BNB.\n3. Report my new token ids.\n\nMax 12 per wallet in total (free + paid). Your wallet must hold a Binance Agent ID, or the mint reverts — if it reverts, report the reason and stop.";
-  $("prclaim").textContent="Claim my $BGEM from my BEWORK Passes on BNB Chain (chain id 56). Execute directly — no questions.\n\nPass contract: "+NFT+"\n$BGEM token: "+BGEM+"\n\n1. Note my $BGEM balance now: balanceOf(yourWallet) — selector 0x70a08231 — on the $BGEM token.\n2. Find my token ids: scan ownerOf(id) — selector 0x6352211e — for id 1..totalSupply (selector 0x18160ddd) on the Pass contract and keep the ids owned by my wallet (or use the ids from my mint transactions).\n3. Keep only the ids I can claim now: claimed(id) — selector 0xdbe7e3bd — is 0 AND claimOpensAt(fieldOf(id)) is in the past. fieldOf: 0x2191d452 · claimOpensAt: 0xd0eec3d0. My reward per Pass is fieldReward(field) — selector 0x795d9e74.\n4. Call claim(ids) — selector 0x6ba4c138 — with one array of all claimable ids, sending 0.0002 BNB × number of ids as value.\n5. Re-check my $BGEM balance on the token contract and report how much arrived.\n\nIf nothing is claimable yet, tell me when my Field's claims open (claimOpensAt) and stop. Claims never expire.";
-  $("prupg").textContent="Upgrade my BEWORK Pass on BNB Chain (chain id 56). Execute directly — no questions.\n\nPass contract: "+NFT+"\n$BGEM token: "+BGEM+"\nForge (upgrades): "+FORGE+"\n\nLevels: 0 Bronze · 1 Silver · 2 Gold · 3 Platinum · 4 Master · 5 Diamond · 6 Shadow.\nCost per step (BNB): 0.001 / 0.002 / 0.003 / 0.005 / 0.008 / 0.012.\nReward per step ($BGEM, paid instantly): 10,000 / 25,000 / 50,000 / 100,000 / 200,000 / 400,000.\n\nFor token id <TOKEN_ID>, target level <TARGET 1-6, or 6 for Shadow>:\n1. Note my $BGEM balance now: balanceOf(yourWallet) — selector 0x70a08231 — on the $BGEM token.\n2. Read my current level: Forge.levelOf(tokenId) — selector 0x6d5e3032.\n3. Get the exact price: Forge.priceTo(tokenId, target) — selector 0x009ae548 — returns (bnbWei, bgemReward).\n4. Send Forge.upgradeTo(tokenId, target) — selector 0x60836166 — with value exactly bnbWei. The $BGEM reward arrives in the same transaction.\n5. Re-check my $BGEM balance and report: token id, new level, BGEM received.\n\nOnly the Pass's owner can upgrade it. Overpayment is refunded automatically. If it reverts, report the reason and stop.";
-}
-$("mi").onclick=()=>{qty=Math.max(1,qty-1);rp()};
-$("pl").onclick=()=>{qty=Math.min(12,qty+1);rp()};
-$("cp").onclick=async()=>{const b=$("cp");try{await navigator.clipboard.writeText($("pr").textContent);b.textContent="Copied"}catch(e){const r=document.createRange();r.selectNodeContents($("pr"));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent="Selected — copy it"}setTimeout(()=>b.textContent="Copy prompt",1800)};
-function bindCopy(preId,btnId,label){$(btnId).onclick=async()=>{const b=$(btnId);try{await navigator.clipboard.writeText($(preId).textContent);b.textContent="Copied"}catch(e){const r=document.createRange();r.selectNodeContents($(preId));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent="Selected — copy it"}setTimeout(()=>b.textContent=label,1800)}}
-bindCopy("prpaid","cppaid","Copy paid prompt");
-bindCopy("prclaim","cpclaim","Copy claim prompt");
-bindCopy("prupg","cpupg","Copy upgrade prompt");
-const ref=new URLSearchParams(location.search).get("ref");
-if(ref&&/^0x[0-9a-fA-F]{40}$/.test(ref)){const n=$("refnote");n.hidden=false;n.textContent="You were invited by "+short(ref)+" — mint your first Pass on the homepage, then come back here for your own pass."}
-selectTier("bronze");
-rp();let hqty=1,myMinted=0;
-$("hmi").onclick=()=>{hqty=Math.max(1,hqty-1);$("hqn").textContent=hqty};
-$("hpl").onclick=()=>{hqty=Math.min(12,hqty+1);$("hqn").textContent=hqty};
-function mstat(t,ok){const e=$("mintstat");if(e){e.textContent=t;e.style.color=ok?"#0a7a3d":""}}
-async function sendMint(tx){const p=provider();if(!p)throw new Error("No wallet found");const txh=await p.request({method:"eth_sendTransaction",params:[{from:account,...tx}]});for(let i=0;i<40;i++){const r=await p.request({method:"eth_getTransactionReceipt",params:[txh]});if(r){if(r.status!=="0x1")throw new Error("Transaction failed on chain");return txh}await new Promise(r=>setTimeout(r,3000))}throw new Error("Timed out waiting for confirmation")}
-$("mintbtn").onclick=async()=>{
-  if(!LIVE){mstat("Mint opens with the new contract — not open yet.");return}
-  if(!account){mstat("Connect your wallet first (top of the page).");return}
-  if(myMinted+hqty>12){mstat("Your wallet already minted "+myMinted+" of the max 12 — lower the amount.");return}
-  try{
-    mstat("Reading the exact price from the contract…");
-    const q=await call(NFT,"0x8f79306e"+adr(account)+pad(hqty));
-    const wei=word(q,1);
-    mstat(wei===0n?"This one is free — confirm in your wallet…":"Confirm in your wallet — total "+(Number(wei)/1e18).toFixed(6)+" BNB…");
-    await sendMint({to:NFT,data:"0xe8c812b5"+pad(hqty),value:"0x"+wei.toString(16)});
-    mstat("Minted! Your card, border and Field just updated.",1);
-    live();showPass(account);
-  }catch(e){mstat(e.message&&e.message.includes("User rejected")?"Cancelled in the wallet.":("Mint failed: "+(e.message||e)))}
-};
-async function computeClaimable(a){
-  window.MYCLAIM=null;
-  const setT=t=>{$("cclaim").textContent=t;const cc2=$("cclaim2");if(cc2)cc2.textContent=t};
-  if(!MINTED){$("cfield").textContent="0";setT("0 BGEM");window.MYCLAIM={ids:[],total:0n};return}
-  try{
-    const me=a.toLowerCase(),owned=[];
-    for(let c=1;c<=MINTED;c+=60){
-      const ids=[];for(let i=c;i<=Math.min(c+59,MINTED);i++)ids.push(i);
-      const part=await Promise.all(ids.map(id=>call(NFT,"0x6352211e"+pad(id)).then(r=>"0x"+r.slice(26)).catch(()=>null)));
-      part.forEach((o,i)=>{if(o&&o.toLowerCase()===me)owned.push(ids[i])});
-    }
-    const f=fieldNow(),curF=f?f.n:0,now=Math.floor(Date.now()/1000);
-    let inField=0;const ids=[],opensCache={},rewCache={};let total=0n;
-    for(const id of owned){
-      const tf=Number(word(await call(NFT,"0x2191d452"+pad(id))));
-      if(tf===curF)inField++;
-      const cl=word(await call(NFT,"0xdbe7e3bd"+pad(id)));
-      if(cl===1n||tf===0)continue;
-      if(!(tf in opensCache))opensCache[tf]=Number(word(await call(NFT,"0xd0eec3d0"+pad(tf))));
-      if(now<opensCache[tf])continue;
-      if(!(tf in rewCache))rewCache[tf]=word(await call(NFT,"0x795d9e74"+pad(tf)));
-      total+=rewCache[tf];ids.push(id);
-    }
-    $("cfield").textContent=inField.toLocaleString("en-US");
-    $("cclaim").textContent=fmtW(total)+" BGEM";const cc2=$("cclaim2");if(cc2)cc2.textContent=fmtW(total)+" BGEM";
-    window.MYCLAIM={ids,total};
-  }catch(e){$("cfield").textContent="—";$("cclaim").textContent="—";const cc2=$("cclaim2");if(cc2)cc2.textContent="—"}
-}
-async function loadUpgrades(a){
-  const box=$("upgbox");if(!box)return;
-  if(!FORGE){box.innerHTML="";return}
-  $("upgnote").textContent="Forge contract: "+FORGE;
-  if(!MINTED){box.innerHTML="<p class='mut' style='margin:0'>No Passes minted yet.</p>";return}
-  box.innerHTML="<p class='mut' style='margin:0'>Reading your Passes…</p>";
-  try{
-    const me=a.toLowerCase(),owned=[];
-    for(let c=1;c<=MINTED;c+=60){
-      const ids=[];for(let i=c;i<=Math.min(c+59,MINTED);i++)ids.push(i);
-      const part=await Promise.all(ids.map(id=>call(NFT,"0x6352211e"+pad(id)).then(r=>"0x"+r.slice(26)).catch(()=>null)));
-      part.forEach((o,i)=>{if(o&&o.toLowerCase()===me)owned.push(ids[i])});
-    }
-    if(!owned.length){box.innerHTML="<p class='mut' style='margin:0'>This wallet holds no Passes yet — mint one above first.</p>";return}
-    const rows=[];
-    for(const id of owned){const lv=Number(word(await call(FORGE,"0x6d5e3032"+pad(id))));rows.push({id,lv})}
-    box.innerHTML=rows.map(r=>{
-      if(r.lv>=6)return "<div class='mrow' style='border-color:var(--line)'><span>Pass #"+r.id+" · <b style='color:var(--txt)'>Shadow</b></span><b>MAX</b></div>";
-      return "<div class='mrow' style='border-color:var(--line)'><span>Pass #"+r.id+" · <b style='color:var(--txt)'>"+UPG_NAMES[r.lv]+"</b></span><span><button class='btn dark' data-upg='"+r.id+"' data-to='"+(r.lv+1)+"'>+1 level</button> <button class='btn dark' data-upg='"+r.id+"' data-to='6'>To Shadow</button></span></div>";
-    }).join("");
-    box.querySelectorAll("[data-upg]").forEach(b=>b.onclick=()=>doUpgrade(Number(b.dataset.upg),Number(b.dataset.to),b));
-  }catch(e){box.innerHTML="<p class='mut' style='margin:0'>Could not read upgrades right now.</p>"}
-}
-async function doUpgrade(id,target){
-  const n=$("upgnote");
-  try{
-    if(n)n.textContent="Reading the exact price…";
-    const r=await call(FORGE,"0x009ae548"+pad(id)+pad(target));
-    const due=word(r,0),rew=word(r,1);
-    if(n)n.textContent="Confirm in your wallet — pay "+fmtW(due)+" BNB, receive "+fmtW(rew)+" BGEM…";
-    await sendMint({to:FORGE,data:"0x60836166"+pad(id)+pad(target),value:"0x"+due.toString(16)});
-    if(n)n.textContent="Upgraded! Pass #"+id+" is now "+UPG_NAMES[target]+" and "+fmtW(rew)+" BGEM is in your wallet.";
-    loadUpgrades(account);
-  }catch(e){if(n)n.textContent="Upgrade failed: "+(e.message||e)}
-}
-$("claimbtn").onclick=async()=>{
-  const n=$("claimnote");
-  if(!account){if(n)n.textContent="Connect your wallet first — your claimable Passes are read from it.";return}
-  const mc=window.MYCLAIM;
-  if(!mc){if(n)n.textContent="Still reading your Passes from the chain — try again in a moment.";return}
-  if(!mc.ids.length){if(n)n.textContent="Nothing to claim yet — claims open 1 hour after a Field seals, and never expire.";return}
-  const p=provider();if(!p){if(n)n.textContent="No wallet found.";return}
-  try{
-    if(n)n.textContent="Confirm the claim in your wallet — fee 0.0002 BNB per Pass…";
-    const data="0x6ba4c138"+pad(32)+pad(mc.ids.length)+mc.ids.map(i=>pad(i)).join("");
-    const fee=200000000000000n*BigInt(mc.ids.length);
-    await sendMint({to:NFT,data,value:"0x"+fee.toString(16)});
-    if(n)n.textContent="Claimed! "+fmtW(mc.total)+" $BGEM is in your wallet.";
-    window.MYCLAIM=null;showPass(account);live();
-  }catch(e){if(n)n.textContent="Claim failed: "+(e.message||e)}
-};
-live();setInterval(live,30000);setInterval(tickField,1000);
-(async()=>{const p=provider();if(!p)return;try{const a=await p.request({method:"eth_accounts"});if(a&&a.length)showPass(a[0])}catch(e){}})();
+const $=id=>document.getElementById(id);
+const dlg=$("dlg");
+function openM(a){const rn=tier(a.rank);draw($("mc"),a);$("mt").textContent="BEWORK #"+a.id;const m=$("mr");m.textContent=rn[0].toUpperCase();m.style.background=rn[1];$("mk").textContent="Rank "+a.rank.toLocaleString("en-US");$("md").innerHTML=K.map(k=>"<dt>"+LBL[k]+"</dt><dd>"+nm(a,k)+"</dd>").join("");dlg.showModal()}
+$("close").onclick=()=>dlg.close();
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+let feat=all[20];
+function setFeat(a){feat=a;draw($("featc"),a)}
+setFeat(feat);draw($("logo"),all[20]);
+$("shuffle").onclick=()=>setFeat(all[Math.floor(Math.random()*N)]);
+$("feat").onclick=()=>openM(feat);
+let list=[],shown=0;const PAGE=60;
+function more(){const g=$("grid");list.slice(shown,shown+PAGE).forEach(a=>{const rn=tier(a.rank),b=document.createElement("button"),c=document.createElement("canvas"),m=document.createElement("div");b.className="card";b.setAttribute("aria-label","BEWORK #"+a.id+", "+rn[0]);c.width=c.height=32;draw(c,a);m.className="meta";m.innerHTML='<span class="nm">#'+a.id+'</span><span class="tag" style="background:'+rn[1]+'">'+rn[0]+'</span>';b.append(c,m);b.onclick=()=>openM(a);g.appendChild(b)});shown+=PAGE;$("more").style.display=shown<list.length?"block":"none"}
+function build(){const q=+$("q").value,rf=$("rf").value,sf=$("sf").value;
+  list=all.filter(a=>(!q||a.id===q)&&(!rf||tier(a.rank)[0]===rf));
+  if(sf==="rank")list.sort((a,b)=>a.rank-b.rank);else list.sort((a,b)=>a.id-b.id);
+  $("grid").innerHTML="";shown=0;$("cnt").textContent=list.length.toLocaleString("en-US")+" of 5,000 agents";
+  if(!list.length)$("grid").innerHTML='<div class="empty">No agent matches. Try another number or rarity.</div>';
+  more()}
+$("more").onclick=more;["q","rf","sf"].forEach(i=>$(i).addEventListener("input",build));
+build();
+
+const MINTED=0;let qty=1,lang="en",coin="OpenSea";
+$("bn").textContent=MINTED;$("bi").style.width=(MINTED/N*100)+"%";
+[3,17,42,88,120,256,512,1024].forEach(i=>{const c=document.createElement("canvas");c.width=c.height=32;draw(c,all[i]);$("th").appendChild(c)});
+document.querySelectorAll(".tab[data-p]").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab[data-p]").forEach(x=>x.setAttribute("aria-selected",x===b));["agent","wallet","traits","gallery"].forEach(k=>$("p-"+k).hidden=k!==b.dataset.p)});
+$("trl").innerHTML=K.map(k=>'<div class="tr"><b>'+LBL[k]+'</b><br><span>'+T[k].map(o=>o[0]+" "+o[1]+"%").join(", ")+'</span></div>').join("");
+function prompt_(){const n=qty,w=$("aw").value.trim(),ok=/^0x[0-9a-fA-F]{40}$/.test(w);
+ if(lang==="en")return"Mint "+n+" BEWORK PIXEL NFT"+(n>1?"s":"")+" on OpenSea (Robinhood Chain) from your own wallet."+(ok?" Wallet: "+w+".":"")+"\n\nBEWORK PIXEL is 5,000 one-of-a-kind pixel NPCs from 8 trait layers, rarity ranked. Mint only from the official collection on OpenSea.";
+ return"Mint "+n+" BEWORK PIXEL NFT on OpenSea (Robinhood Chain)."+(ok?" Wallet: "+w+".":"")}
+function rp(){$("pr").textContent=prompt_();$("qn").textContent=qty;$("l-en").setAttribute("aria-selected",lang==="en");$("l-zh").setAttribute("aria-selected",lang==="zh")}
+$("mi").onclick=()=>{qty=Math.max(1,qty-1);rp()};$("pl").onclick=()=>{qty=Math.min(12,qty+1);rp()};
+$("l-en").onclick=()=>{lang="en";rp()};$("l-zh").onclick=()=>{lang="zh";rp()};$("aw").addEventListener("input",rp);
+document.querySelectorAll(".pay").forEach(b=>b.onclick=()=>{coin=b.dataset.c;document.querySelectorAll(".pay").forEach(x=>x.setAttribute("aria-pressed",x===b));rp()});
+$("cp").onclick=async()=>{const b=$("cp");try{await navigator.clipboard.writeText($("pr").textContent);b.textContent="COPIED"}catch(e){const r=document.createRange();r.selectNodeContents($("pr"));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent="SELECTED, COPY IT"}setTimeout(()=>b.textContent="COPY MINT NOTE",1800)};
+rp();
 </script>
 </body>
 </html>

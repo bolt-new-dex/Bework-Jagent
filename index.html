@@ -70,6 +70,10 @@ h2{font-family:Anton,sans-serif;font-size:clamp(40px,6vw,68px);text-transform:up
 .step b.num{font-family:Anton,sans-serif;font-size:52px;color:var(--lime);display:block}
 .step h3{font-family:"Pixelify Sans",monospace;font-size:22px;margin:8px 0}
 .step p{color:#d7e6bd;line-height:1.6}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin:0 0 36px}
+.stage{border:3px solid var(--lime);background:#101806;padding:18px;text-align:center;box-shadow:6px 6px 0 var(--lime)}
+.stage b{font-family:Anton,sans-serif;font-size:30px;color:var(--lime);display:block}
+.stage span{font-family:"Pixelify Sans",monospace;font-weight:700;text-transform:uppercase}
 .tba{display:inline-block;border:3px dashed var(--lime);color:var(--lime);font-family:"Pixelify Sans",monospace;font-weight:700;padding:10px 16px;margin-left:16px;transform:rotate(-1deg)}
 .traits{background:var(--paper)}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
@@ -145,7 +149,13 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 <div class="step"><b class="num">02</b><h3>Robinhood Chain</h3><p>Connect your wallet and make sure you are on Robinhood Chain before you mint.</p></div>
 <div class="step"><b class="num">03</b><h3>Mint your NPC</h3><p>Pick your amount on the drop page, confirm, and your pixel NPC lands in your wallet.</p></div>
 </div>
-<a class="btn lime" href="https://opensea.io/" target="_blank" rel="noopener">GO TO OPENSEA</a><span class="tba">PRICE + DATE: TBA ON OPENSEA</span>
+<div class="stages">
+<div class="stage"><span>GTD</span><b>FREE</b></div>
+<div class="stage"><span>Collab</span><b>FREE</b></div>
+<div class="stage"><span>FCFS</span><b>0.0001 ETH</b></div>
+<div class="stage"><span>Public</span><b>0.0002 ETH</b></div>
+</div>
+<a class="btn lime" href="https://opensea.io/" target="_blank" rel="noopener">GO TO OPENSEA</a><span class="tba">DATE: TBA ON OPENSEA</span>
 </div></section>
 
 <section class="traits" id="traits"><div class="wrap">
@@ -171,7 +181,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 <h2>FAQ</h2>
 <details><summary>Where do I mint?</summary><p>Only on OpenSea, on Robinhood Chain. This site never mints and never asks for your seed phrase. Anyone sending you a different mint link is not us.</p></details>
 <details><summary>How many are there?</summary><p>5,000 pixel NPCs, each generated from 8 trait layers and ranked by rarity. The top 50 are Legendary.</p></details>
-<details><summary>What is the price and date?</summary><p>Price, stages and mint date are announced on the OpenSea drop page. Until then they are TBA — do not trust a price from anywhere else.</p></details>
+<details><summary>What is the price and date?</summary><p>GTD and collab mint free. FCFS is 0.0001 ETH and Public is 0.0002 ETH. The mint date is announced on the OpenSea drop page.</p></details>
 <details><summary>Can I see the full collection before minting?</summary><p>No. Only a teaser is public. The full 5,000 stay hidden until mint on OpenSea — that is the fun part.</p></details>
 </div></section>
 

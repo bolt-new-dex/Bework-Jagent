@@ -1,15 +1,65 @@
 {
-  "name": "BEWORK Mint Pass",
+  "name": "BEWORK PIXEL",
   "short_name": "BEWORK",
-  "description": "The BEWORK Mint Pass — a graded collector card + $BGEM allocation for Binance Agent ID holders.",
+  "description": "5,000 pixel NPCs on Robinhood Chain. Mint on OpenSea.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0d0a05",
-  "theme_color": "#0d0a05",
+  "background_color": "#000000",
+  "theme_color": "#adff2f",
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Submit GTD Free",
+      "short_name": "GTD Free",
+      "url": "/#gtd",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Mint on OpenSea",
+      "short_name": "Mint",
+      "url": "/#mint",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Follow @Bework_pro",
+      "short_name": "X",
+      "url": "https://x.com/Bework_pro",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }
